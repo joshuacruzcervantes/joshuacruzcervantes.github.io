@@ -175,7 +175,7 @@ export default function BrainGraph() {
           <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-          <span className="ml-2 font-mono text-[11px] text-slate-500">graph view · PKM vault</span>
+          <span className="ml-2 font-mono text-xs text-slate-400">graph view · PKM vault</span>
         </div>
       </div>
 

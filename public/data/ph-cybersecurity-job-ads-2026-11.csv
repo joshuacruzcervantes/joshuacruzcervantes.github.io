@@ -1,0 +1,22 @@
+measure,value,base,notes
+"""cyber security"" search results",1812,JobStreet PH,1334 posted in last 31 days
+real security jobs in top 180 results,144,180,by title or Security subclass
+real security ads with entry-level title,15,144,10%; junior / intern / trainee / associate / L1
+real security ads showing pay,27,144,19%
+median posted pay of security ads with peso pay (PHP/month),70000,25 ads,range 29000 to 175000
+"""cyber security trainee"" search unique ads",46,,
+trainee-search ads that are help desk or IT support,27,46,
+trainee-search ads that are real security jobs,9,46,
+non-senior security ads read in full,53,,
+accept 0 to 1 year experience,3,53,
+ask 3+ years experience,22,53,
+no experience number given,20,53,
+ask for networking (TCP/IP / firewall / OSI),37,53,70%
+name an IT / CS / CpE / related degree,39,53,74%; 29 accept related field or equivalent
+ask for SIEM,19,53,36%
+name CompTIA Security+,16,53,30%
+ask for Python or scripting,15,53,
+ask for Linux,13,53,
+name CISSP,11,53,
+name CEH,9,53,
+name CCNA,0,53,

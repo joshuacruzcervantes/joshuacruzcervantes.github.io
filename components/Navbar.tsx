@@ -6,7 +6,8 @@
  * A sticky top navigation bar with:
  *   - Your brand name on the left (clicking it returns to the homepage).
  *   - Section links in the middle (desktop only).
- *   - The theme toggle + a "View CV" button on the right.
+ *   - The theme toggle + the "Find Your Path" button on the right.
+ *   Secondary pages (Support, Labs, Data...) live in the footer.
  *   - A simple hamburger menu on mobile.
  *
  * It becomes a frosted-glass bar with a subtle border once you scroll down a
@@ -71,14 +72,6 @@ export default function Navbar() {
         {/* Right side actions */}
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          {/* Support — the single storefront for all paid products */}
-          <a
-            href="/support/"
-            className="hidden items-center gap-1.5 rounded-lg border border-brand-500/40 px-3 py-2 text-sm font-semibold text-brand-600 transition hover:bg-brand-50 sm:inline-flex dark:text-brand-400 dark:hover:bg-brand-500/10"
-          >
-            <CartIcon />
-            {content.support.navLabel}
-          </a>
           <a
             href={content.navCta.href}
             className="hidden rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 sm:inline-block"
@@ -118,16 +111,6 @@ export default function Navbar() {
             ))}
             <li>
               <a
-                href="/support/"
-                onClick={() => setMenuOpen(false)}
-                className="mt-1 flex items-center justify-center gap-1.5 rounded-md border border-brand-500/40 px-3 py-3 text-sm font-semibold text-brand-600 dark:text-brand-400"
-              >
-                <CartIcon />
-                {content.support.navLabel}
-              </a>
-            </li>
-            <li>
-              <a
                 href={content.navCta.href}
                 onClick={() => setMenuOpen(false)}
                 className="mt-1 block rounded-md bg-brand-600 px-3 py-3 text-center text-sm font-semibold text-white"
@@ -139,23 +122,5 @@ export default function Navbar() {
         </div>
       ) : null}
     </header>
-  );
-}
-
-/** Small heart glyph used on the Support button. */
-function CartIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-4 w-4"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-    >
-      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-    </svg>
   );
 }

@@ -9,12 +9,9 @@
  */
 import { content } from "@/lib/content";
 import Reveal from "./Reveal";
-import SocialLinks from "./SocialLinks";
 
 export default function Contact() {
   const { contact } = content;
-  // Build a mailto link with a pre-filled subject line.
-  const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(contact.emailSubject)}`;
 
   return (
     <section
@@ -41,31 +38,46 @@ export default function Contact() {
             {contact.intro}
           </p>
 
-          {/* Big email link */}
-          <a
-            href={mailto}
-            className="mt-8 inline-block text-xl font-semibold text-brand-600 underline-offset-4 hover:underline dark:text-brand-400 sm:text-2xl"
-          >
-            {contact.email}
-          </a>
-
-          {/* One button per audience, each with its own subject line */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            {contact.subjects.map((s) => (
-              <a
-                key={s.label}
-                href={`mailto:${contact.email}?subject=${encodeURIComponent(s.subject)}`}
-                className="inline-flex items-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-brand-400 hover:text-brand-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-brand-500 dark:hover:text-brand-400"
+          {/* Both emails, each with its label */}
+          <dl className="mx-auto mt-8 grid max-w-3xl gap-4 sm:grid-cols-2">
+            {contact.emails.map((e) => (
+              <div
+                key={e.address}
+                className="rounded-2xl border border-slate-200 bg-white px-5 py-4 dark:border-slate-800 dark:bg-slate-900"
               >
-                {s.label}
-              </a>
+                <dt className="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                  {e.label}
+                </dt>
+                <dd className="mt-1">
+                  <a
+                    href={`mailto:${e.address}`}
+                    className="text-sm font-semibold text-brand-600 underline-offset-4 [overflow-wrap:anywhere] hover:underline dark:text-brand-400 sm:text-base"
+                  >
+                    {e.address}
+                  </a>
+                </dd>
+              </div>
             ))}
-          </div>
+          </dl>
 
-          {/* Social links (shared list — see components/SocialLinks.tsx) */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <SocialLinks variant="buttons" />
-          </div>
+          {/* Partners (was its own section) */}
+          {content.partners.items.map((item) => (
+            <p key={item.name} className="mt-8 text-sm text-slate-600 dark:text-slate-400">
+              <span className="mr-2 rounded-full bg-brand-500/10 px-2.5 py-1 text-xs font-semibold text-brand-600 dark:text-brand-400">
+                {item.tag}
+              </span>
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-slate-900 underline decoration-brand-500/50 underline-offset-4 hover:text-brand-600 dark:text-white dark:hover:text-brand-400"
+              >
+                {item.name}
+              </a>
+              : USD accounts for Filipino freelancers and remote workers.
+            </p>
+          ))}
+
         </Reveal>
       </div>
     </section>

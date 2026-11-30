@@ -5,8 +5,10 @@
  *   Row 1: career timeline (wide card) + two gauges (uptime, first-contact
  *          resolution).
  *   Row 2: short bio + "tools by area" bar chart (from the skills list).
- * Text and data: content.about (heading, stats, timeline, bio) and
- * content.skills.groups. Charts live in components/Charts.tsx.
+ *   Under the bio: a compact Credentials card (certs + degrees), which used
+ *   to be its own section.
+ * Text and data: content.about (heading, stats, timeline, bio),
+ * content.certifications.items and content.skills.groups. Charts live in components/Charts.tsx.
  */
 import { content } from "@/lib/content";
 import Reveal from "./Reveal";
@@ -14,15 +16,14 @@ import SectionHeading from "./SectionHeading";
 import { BarList, CareerTimeline, DashCard, Gauge } from "./Charts";
 
 export default function About() {
-  const { about, skills } = content;
+  const { about, skills, certifications } = content;
   const stat = (label: string) => about.stats.find((s) => s.label.includes(label));
   const uptime = stat("uptime");
   const fcr = stat("first-contact");
-  const years = stat("enterprise");
   const devices = stat("workstations");
 
   return (
-    <section id="about" className="container-page py-20 sm:py-28">
+    <section id="about" className="container-page py-20 sm:py-24">
       <SectionHeading title={about.heading} kicker={about.kicker} />
 
       {/* Row 1: timeline + gauges */}
@@ -30,7 +31,7 @@ export default function About() {
         <Reveal className="lg:col-span-2">
           <DashCard
             title="Career timeline"
-            note={`${years?.value ?? "6 yrs"} in enterprise IT · ${devices?.value ?? "80+"} workstations deployed`}
+            note={`${devices?.value ?? "80+"} workstations deployed along the way`}
             className="h-full"
           >
             <CareerTimeline items={about.timeline} from={2019} to={2027} now="2026-11" />
@@ -55,7 +56,7 @@ export default function About() {
       </div>
 
       {/* Row 2: bio + tools by area */}
-      <div className="mt-14 grid items-start gap-10 lg:grid-cols-[1fr_1.1fr]">
+      <div className="mt-10 grid items-start gap-10 lg:grid-cols-[1fr_1.1fr]">
         <Reveal>
           {about.bio.map((para, i) => (
             <p
@@ -65,6 +66,43 @@ export default function About() {
               {para}
             </p>
           ))}
+
+          {/* Credentials (was the Certifications section) */}
+          <div id="certifications" className="mt-8">
+            <DashCard title="Credentials" note="Done: checked. In progress: dashed.">
+              <ul className="grid gap-x-6 sm:grid-cols-2">
+                {certifications.items.map((c) => {
+                  const done = c.status === "done";
+                  return (
+                    <li key={c.name} className="flex items-start gap-2.5 py-2">
+                      <span
+                        className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full ${
+                          done
+                            ? "bg-brand-500 text-white"
+                            : "border border-dashed border-slate-400 dark:border-slate-600"
+                        }`}
+                        aria-hidden="true"
+                      >
+                        {done ? (
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M20 6 9 17l-5-5" />
+                          </svg>
+                        ) : null}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-sm font-semibold leading-snug text-slate-900 dark:text-white">{c.name}</span>
+                        <span className="block text-xs text-slate-500 dark:text-slate-400">
+                          {c.issuer}
+                          {c.year ? ` · ${c.year}` : ""}
+                          {!done ? " · In progress" : ""}
+                        </span>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </DashCard>
+          </div>
         </Reveal>
         <Reveal delay={0.1}>
           <div id="skills">

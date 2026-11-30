@@ -1,0 +1,18 @@
+item,value,unit,source,date,notes
+BSIT minimum total units,146,units,CHED CMO No. 25 s. 2015,2015,minimum
+BSIT additional math units,0,units,CHED CMO No. 25 s. 2015,2015,
+BSCS additional math units,3,units,CHED CMO No. 25 s. 2015,2015,for comparison
+BSIT minimum OJT hours,486,hours,CHED CMO No. 25 s. 2015,2015,starts after 70% of units
+BSIT total units LPU Laguna,156,units,LPU Laguna BSIT program page,2026,
+BSIT total units University of Cebu,161,units,UC BSIT prospectus,SY 2024-2025,
+IT job ads with peso pay,1469,ads,JobStreet PH (author's count),2026-11-24,
+IT job ads with pay outside developer category,1081,ads,JobStreet PH (author's count),2026-11-24,73.6% of 1469; job category count
+entry-level IT job ads with pay,121,ads,JobStreet PH (author's count),2026-11-24,title and experience filter
+entry-level help desk ads with pay,52,ads,JobStreet PH (author's count),2026-11-24,median 24000 PHP per month
+posted pay middle range: IT support,22000-30000,PHP per month,JobStreet PH salary insights,2026-11-01,all levels
+posted pay middle range: data analyst,33000-43000,PHP per month,JobStreet PH salary insights,2026-11-01,all levels
+posted pay middle range: web developer,35000-45000,PHP per month,JobStreet PH salary insights,2026-11-01,all levels
+posted pay middle range: security analyst,40000-50000,PHP per month,JobStreet PH salary insights,2026-11-01,all levels
+posted pay middle range: network administrator,48000-58000,PHP per month,JobStreet PH salary insights,2026-11-01,all levels
+PH jobs with some GenAI exposure,12.7 million,jobs,ILO (Feb 2026),2026-02,27.7% of employment
+PH jobs in highest GenAI exposure group,3.6%,share of jobs,ILO (Feb 2026),2026-02,

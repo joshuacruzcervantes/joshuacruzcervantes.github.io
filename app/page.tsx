@@ -7,7 +7,9 @@
  * just move the lines around.
  *
  * Section order matches the spec:
- *   Hero → NET25 feature → About (with skills) → Teaching → Projects → Certifications → Contact
+ *   Hero → NET25 feature → Latest research → About → Teaching → Projects →
+ *   SecondBrain → Automation → Contact
+ *   (Credentials now live inside About.)
  */
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
@@ -15,8 +17,9 @@ import Featured from "@/components/Featured";
 import About from "@/components/About";
 import Teaching from "@/components/Teaching";
 import Projects from "@/components/Projects";
+import LatestResearch from "@/components/LatestResearch";
 import SecondBrain from "@/components/SecondBrain";
-import Certifications from "@/components/Certifications";
+import Automation from "@/components/Automation";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
@@ -33,6 +36,9 @@ export default function Home() {
         {/* 2. NET25 Kada Umaga feature: big, always-dark spotlight */}
         <Featured />
 
+        {/* Latest research: 3 citable data posts + Open Data */}
+        <LatestResearch />
+
         {/* 3. About */}
         <About />
 
@@ -45,10 +51,10 @@ export default function Home() {
         {/* Claude x Obsidian: live graph of the real vault */}
         <SecondBrain />
 
-        {/* 7. Certifications */}
-        <Certifications />
+        {/* n8n: the real comment-inbox workflow */}
+        <Automation />
 
-        {/* 8. Contact */}
+        {/* 8. Contact (also shows the Elevate Pay partner line) */}
         <Contact />
       </main>
 

@@ -30,14 +30,14 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
-  const [latest, ...rest] = sorted;
-  const topics = new Set(posts.map((p) => p.category)).size;
-  const topClip = content.media?.viralClip?.views.replace(" views", "") ?? "";
+  // The post marked featured: true goes on top; otherwise the newest one.
+  const latest = sorted.find((p) => p.featured) ?? sorted[0];
+  const rest = sorted.filter((p) => p !== latest);
+  const social = content.socialStats;
   const stats = [
-    { value: String(posts.length), label: "free articles" },
-    { value: String(topics), label: "topics: career, teaching, media" },
-    { value: "₱0", label: "to read, always free" },
-    ...(topClip ? [{ value: topClip, label: "views on my top clip" }] : []),
+    { value: String(posts.filter((p) => p.dataset).length), label: "open datasets, free CSV" },
+    { value: social.totalViews, label: "views on TikTok, Facebook, and YouTube" },
+    { value: social.totalFollowers, label: "followers across my channels" },
   ];
 
   return (
@@ -46,11 +46,17 @@ export default function BlogPage() {
       <main className="pt-28 pb-24">
         <div className="container-page">
           <SectionHeading
-            title="Plain talk about IT careers."
+            title="Research on Philippine IT jobs."
             kicker="Blog"
-            intro="Career advice, salary guides, and study paths, plus my videos and media. Everything free."
+            intro="Original counts of real Philippine IT job ads, with the method, sources, and data behind every number. Free to read, quote, and cite."
           />
           <StatRow stats={stats} />
+          <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
+            Every post comes with its data as a free CSV.{" "}
+            <a href="/data/" className="font-semibold text-brand-600 underline-offset-4 hover:underline dark:text-brand-400">
+              See all open data →
+            </a>
+          </p>
 
           {latest ? (
             <Reveal className="mt-14">
@@ -64,9 +70,9 @@ export default function BlogPage() {
                 <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">More posts</h2>
                 <span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
               </div>
-              <div className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              <div className={`mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 ${rest.length > 2 ? "lg:grid-cols-4" : ""}`}>
                 {rest.map((post, i) => (
-                  <Reveal key={post.slug} delay={(i % 3) * 0.06} className="h-full">
+                  <Reveal key={post.slug} delay={(i % 4) * 0.06} className="h-full">
                     <PostCard post={post} />
                   </Reveal>
                 ))}

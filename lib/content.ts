@@ -41,9 +41,9 @@ export const content = {
   /*  Add or reorder freely; both places update automatically.           */
   /* ------------------------------------------------------------------ */
   socials: [
-    { label: "TikTok", icon: "tiktok", href: "https://www.tiktok.com/@sir.vantes" },
+    { label: "TikTok", icon: "tiktok", href: "https://www.tiktok.com/@sirvantes.tt" },
     { label: "YouTube", icon: "youtube", href: "https://www.youtube.com/@ytsirvantes" },
-    { label: "Facebook", icon: "facebook", href: "https://www.facebook.com/joshuacruzcervantesx/" },
+    { label: "Facebook", icon: "facebook", href: "https://www.facebook.com/sirvantes.fb" },
     { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/in/joshuacruzcervantes/" },
   ],
 
@@ -51,12 +51,21 @@ export const content = {
   /*  NAVIGATION  —  the links in the top bar (anchor to section ids)    */
   /* ------------------------------------------------------------------ */
   nav: [
+    { label: "About", href: "/#about" },
     { label: "Teaching", href: "/#teaching" },
-    { label: "Teaching Record", href: "/teaching-record/" },
-    { label: "Automation", href: "/work-with-me/" },
-    { label: "Labs", href: "/labs/" },
-    { label: "Blog", href: "/blog/" },
+    { label: "Research", href: "/blog/" },
+    { label: "Automation", href: "/#automation" },
     { label: "Contact", href: "/#contact" },
+  ],
+
+  // Secondary pages: shown in the footer instead of the top bar.
+  footerLinks: [
+    { label: "Teaching Record", href: "/teaching-record/" },
+    { label: "Student Labs", href: "/labs/" },
+    { label: "Open Data", href: "/data/" },
+    { label: "Work With Me", href: "/work-with-me/" },
+    { label: "Support", href: "/support/" },
+    { label: "Privacy", href: "/privacy/" },
   ],
 
   // The prominent button in the navbar (was "View CV"). Sends students to the
@@ -95,6 +104,60 @@ export const content = {
   ],
 
   /* ------------------------------------------------------------------ */
+  /*  SOCIAL STATS  —  followers and total views per platform.           */
+  /*  Counted by hand from each profile on 2026-11-30:                   */
+  /*   TikTok: 9,971 followers; views summed from 24 of 29 videos        */
+  /*           (5 newest show no count yet) = 1,919,103, so "1.9M+".     */
+  /*   Facebook: 5.8K followers; 11 reels summed = 1,440,500.            */
+  /*   YouTube: 142 subscribers; channel total 12,765 views.             */
+  /*  Update these numbers by hand now and then.                         */
+  /* ------------------------------------------------------------------ */
+  socialStats: {
+    asOf: "November 30, 2026",
+    totalViews: "3.3M+",
+    totalFollowers: "15.9K",
+    platforms: [
+      { name: "TikTok", icon: "tiktok", handle: "@sirvantes.tt", href: "https://www.tiktok.com/@sirvantes.tt", followers: "9,971", followersLabel: "followers", views: "1.9M+" },
+      { name: "Facebook", icon: "facebook", handle: "sirvantes.fb", href: "https://www.facebook.com/sirvantes.fb", followers: "5.8K", followersLabel: "followers", views: "1.4M" },
+      { name: "YouTube", icon: "youtube", handle: "@ytsirvantes", href: "https://www.youtube.com/@ytsirvantes", followers: "142", followersLabel: "subscribers", views: "12.7K" },
+    ],
+  },
+
+  /* ------------------------------------------------------------------ */
+  /*  YOUTUBE TOP  —  top 3 videos by views on @ytsirvantes.             */
+  /*  Views checked on 2026-11-30; update them by hand now and then.     */
+  /*  Thumbnails load from YouTube (i.ytimg.com, allowed in the CSP).    */
+  /* ------------------------------------------------------------------ */
+  youtubeTop: {
+    kicker: "On YouTube",
+    heading: "My top videos on YouTube.",
+    intro: "Real job ads, counted one by one, explained in plain Taglish.",
+    channelUrl: "https://www.youtube.com/@ytsirvantes",
+    videos: [
+      { id: "yYFJqLh5R8M", title: "Tech Jobs Tier List Philippines 2026: Which IT Job Pays ₱152K?", views: "11K views" },
+      { id: "34Xj8-84hEQ", title: "Is Web Development Dead in 2026? Web Developer Salary and Jobs Philippines (826 Ads)", views: "238 views" },
+      { id: "ZADePzlyDoc", title: "Is BSIT Worth It? I Checked 100 IT Job Ads in the Philippines (2026)", views: "219 views" },
+    ],
+  },
+
+  /* ------------------------------------------------------------------ */
+  /*  PARTNERS  —  brands Joshua officially partners with.               */
+  /* ------------------------------------------------------------------ */
+  partners: {
+    kicker: "Partners",
+    heading: "Brands I work with.",
+    items: [
+      {
+        name: "Elevate Pay",
+        href: "https://www.elevatepay.co",
+        blurb:
+          "USD accounts for Filipino freelancers and remote workers. Get paid from Upwork, Fiverr, PayPal, and Deel, then convert to pesos at competitive rates.",
+        tag: "Official partner",
+      },
+    ],
+  },
+
+  /* ------------------------------------------------------------------ */
   /*  FEATURED  —  the big NET25 section right under the hero.           */
   /*  Images are deinterlaced stills from the segment recording.         */
   /* ------------------------------------------------------------------ */
@@ -130,11 +193,11 @@ export const content = {
     viralClip: {
       cover: "/media/viral-frv01.jpg",
       title: "IT vs IS vs CS vs CpE: Ano ang pinagkaiba?",
-      views: "768.4K views",
+      views: "782.6K views",
       series: "Most-watched \u00b7 FRV series",
       blurb:
         "My most-watched video: a plain-Tagalog breakdown of the four IT-related degree programs, from the Sir Vantes Frequently Raised Questions series.",
-      href: "https://www.tiktok.com/@sir.vantes/video/7657884987919781128",
+      href: "https://www.tiktok.com/@sirvantes.tt/video/7657884987919781128",
       hrefLabel: "Watch on TikTok",
     },
     items: [
@@ -285,7 +348,7 @@ export const content = {
     intro:
       "I don't sell anything here. Take whatever helps, free. The only thing I ask is a follow, so these reach more students.",
     messengerLabel: "Message me for your copy",
-    messengerHref: "https://www.facebook.com/joshuacruzcervantesx/",
+    messengerHref: "https://www.facebook.com/sirvantes.fb",
     emailLabel: "Or email me",
     email: "joshuacruzcervantes@gmail.com",
     note: "Everything here is free. If it helped, a follow and a share is the best thank-you.",
@@ -491,7 +554,7 @@ export const content = {
     headlineAccent: "field",
     // Proof numbers shown above the headline.
     stats: [
-      { value: "768K+", label: "views on my top lesson" },
+      { value: "3.3M+", label: "social media views on my IT advice and lessons" },
       { value: "6 yrs", label: "enterprise IT experience" },
       { value: "NET25", label: "national TV resource person" },
     ],
@@ -500,7 +563,7 @@ export const content = {
       "IT Instructor and Industry Practitioner. I teach networking, security, and systems from 6 years in the field, not from a textbook.",
     // One short line under the headline (Nate-style).
     subtext:
-      "I teach networking, security, and systems from 6 years of real enterprise work, and I build AI automations on the side.",
+      "I teach networking, security, and systems from real enterprise work, and I build AI automations on the side.",
     // Small credential line above the headline: where you teach and study.
     credentials: "IT Instructor at ACLC Baliuag · MSIT at PUP",
     // Call-to-action buttons.
@@ -511,7 +574,7 @@ export const content = {
     // The three "doors": one per audience. The first one is the main button.
     doors: [
       { label: "Hire me to teach", href: "/teaching-record/" },
-      { label: "Automate my business", href: "/work-with-me/" },
+      { label: "Automate my business", href: "/#automation" },
       { label: "I'm a student", href: "/labs/" },
     ],
   },
@@ -546,7 +609,7 @@ export const content = {
       {
         name: "contact.txt",
         body:
-          "email:    joshuacruzcervantes@gmail.com\nyoutube:  youtube.com/@ytsirvantes\ntiktok:   tiktok.com/@sir.vantes\nlinkedin: linkedin.com/in/joshuacruzcervantes",
+          "email:    joshuacruzcervantes@gmail.com\nbusiness: yt.sirvantes@gmail.com\nyoutube:  youtube.com/@ytsirvantes\ntiktok:   tiktok.com/@sirvantes.tt\nlinkedin: linkedin.com/in/joshuacruzcervantes",
       },
     ],
     // A "directory" listed by `ls` — typing `cat projects/` hints to scroll.
@@ -578,7 +641,7 @@ export const content = {
     ],
     // Short bio shown next to the skills list.
     bio: [
-      "I spent six years keeping enterprise systems, networks, and end users running. Now I teach it, so students learn how a concept plays out in a live environment, why it matters, and where it breaks.",
+      "Before I ever taught, I kept enterprise systems, networks, and end users running. Now I teach it, so students learn how a concept plays out in a live environment, why it matters, and where it breaks.",
       "I teach bilingually in English and Tagalog, from first-timers on the command line to students preparing for industry certifications.",
     ],
     // Your photo lives at /public/profile.jpg.
@@ -606,10 +669,10 @@ export const content = {
     heading: "I teach the subjects I've lived.",
     kicker: "Teaching",
     intro:
-      "Field stories, live demos, and hands-on labs, delivered bilingually in English and Tagalog.",
+      "Field stories, live demos, and hands-on labs.",
     stats: [
-      { value: "4", label: "IT subjects at ACLC Baliuag" },
-      { value: "8", label: "college subjects taught so far" },
+      { value: "8", label: "college IT subjects taught so far" },
+      { value: "2", label: "colleges taught at so far" },
       { value: "100%", label: "own syllabi, labs, and exams" },
       { value: "EN / TL", label: "bilingual delivery" },
     ],
@@ -673,7 +736,7 @@ export const content = {
     youtube: {
       channelName: "Sir Vantes",
       channelUrl: "https://www.youtube.com/@ytsirvantes",
-      tiktokUrl: "https://www.tiktok.com/@sir.vantes",
+      tiktokUrl: "https://www.tiktok.com/@sirvantes.tt",
       // Your channel ID (starts with "UC..."), used to build the "uploads"
       // playlist embed below so the preview always shows your latest video
       // with zero manual updates. Find it via a channel-ID lookup tool, or
@@ -690,8 +753,8 @@ export const content = {
     // Embed" widget, which auto-updates with your live follower count and
     // your 10 most recent videos — no manual updates needed here either.
     tiktok: {
-      handle: "sir.vantes",
-      profileUrl: "https://www.tiktok.com/@sir.vantes",
+      handle: "sirvantes.tt",
+      profileUrl: "https://www.tiktok.com/@sirvantes.tt",
       blurb:
         "Helping senior high students pick the right course and IT students figure out their next move, straight talk, no sugarcoating. New clips every week.",
     },
@@ -817,6 +880,45 @@ export const content = {
   },
 
   /* ------------------------------------------------------------------ */
+  /*  AUTOMATION  —  the real n8n workflow "SV comment inbox" (published, */
+  /*  runs on Josh's Mac). Numbers counted from the inbox it writes       */
+  /*  (PKM areas/02-content/04-analytics/sv-inbox), 2026-11-22 to 11-30.  */
+  /* ------------------------------------------------------------------ */
+  automation: {
+    kicker: "How I automate",
+    heading: "n8n reads my comments, so I can answer the ones that matter.",
+    intro:
+      "A live n8n workflow checks my YouTube and Facebook comments every 5 minutes. AI sorts each one, and I only get pinged for real questions and pushback.",
+    image: "/media/n8n-sv-comment-inbox.jpg",
+    imageAlt: "The SV comment inbox workflow in n8n: schedule trigger, YouTube and Facebook comment fetchers, a Gemini sorter, the inbox file, Telegram alerts, and a twice-daily digest",
+    stats: [
+      { value: "439", label: "comments sorted by AI since Nov 22" },
+      { value: "66%", label: "skipped automatically (praise, tags, spam)" },
+      { value: "132", label: "flagged for my reply" },
+      { value: "5 min", label: "between checks, 24/7" },
+    ],
+    steps: [
+      { title: "Trigger", detail: "Runs every 5 minutes, plus a 7 AM and 8 PM digest." },
+      { title: "Collect", detail: "Pulls new YouTube and Facebook comments, including long threads." },
+      { title: "De-duplicate", detail: "Drops comments already in the inbox, so nothing is handled twice." },
+      { title: "AI sorts", detail: "Gemini labels each one: QUESTION, DEFEND (pushback), or SKIP." },
+      { title: "Act", detail: "Writes the inbox, then one Telegram message with what needs me. Quiet from 11 PM to 7 AM." },
+    ],
+    otherBuildsHeading: "Other things I have built in n8n",
+    otherBuilds: [
+      "Form to Google Sheet to email",
+      "Grade import with a summary email",
+      "Attendance alerts on a schedule",
+      "AI feedback drafts for student work",
+      "An AI agent that answers review-center inquiries",
+      "A \"comment a word, get a DM\" bot",
+      "Telegram deadline reminders",
+      "An error watcher for every workflow",
+    ],
+    cta: { label: "Automate my business", href: "/#automation" },
+  },
+
+  /* ------------------------------------------------------------------ */
   /*  6. CERTIFICATIONS                                                  */
   /* ------------------------------------------------------------------ */
   certifications: {
@@ -847,15 +949,23 @@ export const content = {
   contact: {
     heading: "Get in Touch",
     intro:
-      "Hiring for a teaching role, planning an automation project, or a student with a question? Pick the one that fits and your email opens ready to go.",
+      "Teaching roles: use my personal email. Projects, partnerships, and student questions: use my business email.",
     email: "joshuacruzcervantes@gmail.com",
+    // Shown under each other in Contact, each with its label.
+    emails: [
+      { label: "Personal email", address: "joshuacruzcervantes@gmail.com" },
+      { label: "Business email", address: "yt.sirvantes@gmail.com" },
+    ],
+    // For brand deals, sponsorships, and automation projects.
+    businessEmail: "yt.sirvantes@gmail.com",
     // Pre-fills the email subject line when someone clicks your address.
     emailSubject: "Hello Joshua: Teaching / IT Opportunity",
     // One button per audience; each pre-fills its own subject line.
     subjects: [
-      { label: "Teaching role", subject: "Teaching Opportunity: Joshua Cervantes" },
-      { label: "Automation project", subject: "Automation Project Inquiry" },
-      { label: "Student question", subject: "Question from a Student" },
+      { label: "Teaching role", subject: "Teaching Opportunity: Joshua Cervantes", to: "personal" },
+      { label: "Automation project", subject: "Automation Project Inquiry", to: "business" },
+      { label: "Brand or partnership", subject: "Partnership Inquiry: Sir Vantes", to: "business" },
+      { label: "Student question", subject: "Question from a Student", to: "business" },
     ],
     // Social links now live in the shared top-level `socials` list above.
   },

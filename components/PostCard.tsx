@@ -17,8 +17,21 @@ export function fmtDate(d: string) {
 
 /** Rough reading time: ~200 words per minute, at least 1 minute. */
 export function readMinutes(post: Post) {
+  const blockText = (b: Post["body"][number]): string => {
+    switch (b.type) {
+      case "h":
+      case "p":
+        return b.text;
+      case "list":
+        return b.items.join(" ");
+      case "table":
+        return `${b.caption ?? ""} ${b.rows.flat().join(" ")}`;
+      default:
+        return b.caption ?? "";
+    }
+  };
   const words = post.body
-    .map((b) => `${b.text ?? ""} ${b.caption ?? ""}`)
+    .map(blockText)
     .join(" ")
     .split(/\s+/)
     .filter(Boolean).length;
@@ -93,7 +106,7 @@ export function FeaturedPost({ post }: { post: Post }) {
       <div>
         <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">
           <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
-          Latest post
+          {post.featured ? "Featured post" : "Latest post"}
         </span>
         <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-slate-900 transition group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-400 sm:text-5xl">
           {post.title}
@@ -114,13 +127,13 @@ export function FeaturedPost({ post }: { post: Post }) {
 export function PostCard({ post }: { post: Post }) {
   return (
     <a href={`/blog/${post.slug}/`} className="group flex h-full flex-col">
-      <div className="h-52 overflow-hidden rounded-2xl bg-slate-900 ring-1 ring-slate-200 transition group-hover:-translate-y-1 group-hover:shadow-xl dark:ring-white/10">
+      <div className="h-44 overflow-hidden rounded-2xl bg-slate-900 ring-1 ring-slate-200 transition group-hover:-translate-y-1 group-hover:shadow-xl dark:ring-white/10">
         <PostCover post={post} />
       </div>
       <div className="mt-5">
         <Meta post={post} />
       </div>
-      <h3 className="mt-2 text-xl font-bold leading-snug tracking-tight text-slate-900 transition group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-400">
+      <h3 className="mt-2 text-lg font-bold leading-snug tracking-tight text-slate-900 transition group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-400">
         {post.title}
       </h3>
       <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{post.excerpt}</p>

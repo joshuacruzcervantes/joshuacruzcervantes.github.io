@@ -1,0 +1,28 @@
+source,measure,role_or_level,statistic,value_php_per_month,sample,date,notes
+JobStreet PH,ads showing peso pay,all IT ads,share,22%,"1,469 of 6,532 live ads",2026-11-24,author's count; posted pay not offers
+JobStreet PH,posted pay,entry level / fresh grad,median,23500,110 ads,2026-11-24,middle half 19500 to 26000; 1 in 4 under 20000
+JobStreet PH,posted pay,1 year asked,median,35000,,2026-11-24,
+JobStreet PH,posted pay,2 years asked,median,40500,,2026-11-24,
+JobStreet PH,posted pay,3 years asked,median,67500,,2026-11-24,
+JobStreet PH,posted pay,5 years asked,median,85000,,2026-11-24,
+JobStreet PH,posted pay,7 years asked,median,125000,,2026-11-24,
+JobStreet PH,posted pay,help desk all levels,median,26125,,2026-11-24,
+Indeed PH,job-posting pay (36 months),IT support,median,22716,2175,2026-11-15,p10 10732; p90 48083
+Indeed PH,job-posting pay (36 months),Technical support representative,median,22550,2245,2026-11-16,p10 13922; p90 36525
+Indeed PH,job-posting pay (36 months),IT technician,median,22837,1051,2026-11-15,p10 12032; p90 43347
+Indeed PH,job-posting pay (36 months),Helpdesk support,median,25876,,2026-11-11,p10 10978; p90 60995
+Indeed PH,job-posting pay (36 months),Junior software engineer,median,25541,112,2026-11-08,p10 14738; p90 44262
+Indeed PH,job-posting pay (36 months),Data analyst,median,33234,1115,2026-11-13,p10 17062; p90 64732
+Indeed PH,job-posting pay (36 months),Web developer,median,33494,841,2026-11-15,p10 17082; p90 65676
+Indeed PH,job-posting pay (36 months),QA tester,median,37248,233,2026-11-13,p10 19981; p90 69435
+Indeed PH,job-posting pay (36 months),Systems administrator,median,39876,487,2026-11-13,p10 21072; p90 75459
+Indeed PH,job-posting pay (36 months),Cloud engineer,median,39914,213,2026-11-06,p10 18676; p90 85305
+Indeed PH,job-posting pay (36 months),Network operations technician,median,40169,127,2026-11-05,p10 21830; p90 73911
+Indeed PH,job-posting pay (36 months),Software engineer,median,43060,1053,2026-11-15,p10 22519; p90 82336
+Indeed PH,job-posting pay (36 months),Network engineer,median,43080,454,2026-11-15,p10 21332; p90 87000
+Indeed PH,job-posting pay (36 months),Cybersecurity analyst,median,53077,,2026-11-09,p10 29829; p90 94442
+Curran Daly 2026 Salary Guide,headhunted roles,IT service desk analyst L1,minimum,40000,not published,2026,p. 11; average 50000; max 65000+
+Curran Daly 2026 Salary Guide,headhunted roles,IT service desk L2 to L3,range low,80000,not published,2026,p. 11; up to 120000+
+Curran Daly 2026 Salary Guide,headhunted roles,Java software engineer,average,80000,not published,2026,p. 8; range 45000 to 120000+
+PSA OWS 2024,employer payroll,Information and Communications industry,average,43676,firms with 10+ workers,2024-08,basic 40931 + allowances 2745
+PSA OWS 2024,employer payroll,all industries (national),average,21544,firms with 10+ workers,2024-08,

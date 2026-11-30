@@ -1,0 +1,12 @@
+metric,freelance_onlinejobs_ph,job_ads_jobstreet_ph,unit,notes
+median monthly pay (all),89696,55000,PHP,all 976 live job ads with pay give 60000
+median monthly pay (support roles),76440,30000,PHP,
+median monthly pay (senior titles),127400,117500,PHP,
+sample size,100,100,posts,same role mix: 33 support / 34 developer / 25 sysadmin-network-security / 8 QA-data
+entry level / fresh grad / will train,8 of 100,110 of 1469,posts,job side is all ads with pay on one day (about 7 in 100)
+mentions any benefit,22 of 100,,posts,
+names a US time zone or night shift,39 of 100,,posts,
+pays in US dollars,69 of 100,,posts,
+pays by the hour,33 of 100,,posts,
+IT posts that hid or blurred pay,161 of 305,,posts,freelance side screening
+exchange rate,63.70,,PHP per USD,BSP reference rate 2026-11-27

@@ -38,7 +38,7 @@ function Card({ title, detail, muted }: { title: string; detail: string; muted?:
 }
 
 export default function WorkWithMePage() {
-  const mailto = `mailto:${content.contact.email}?subject=${encodeURIComponent(w.emailSubject)}`;
+  const mailto = `mailto:${content.contact.businessEmail}?subject=${encodeURIComponent(w.emailSubject)}`;
 
   return (
     <>

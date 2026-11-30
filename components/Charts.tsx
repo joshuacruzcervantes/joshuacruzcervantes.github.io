@@ -163,7 +163,7 @@ export function CareerTimeline({
       {/* Year axis */}
       <div className="mt-3 grid grid-cols-[7.5rem_1fr] gap-3 sm:grid-cols-[10rem_1fr]">
         <span />
-        <div className="relative h-4 text-[11px] text-slate-400 dark:text-slate-500">
+        <div className="relative h-5 text-xs text-slate-500 dark:text-slate-400">
           {years.map((y, i) =>
             i % 2 === 0 || i === years.length - 1 ? (
               <span key={y} className="absolute -translate-x-1/2" style={{ left: pct(y) }}>

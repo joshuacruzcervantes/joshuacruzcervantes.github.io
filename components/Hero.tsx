@@ -48,7 +48,7 @@ export default function Hero() {
                   <dd className="font-sans text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
                     {s.value}
                   </dd>
-                  <dd className="text-xs text-slate-500 dark:text-slate-400">{s.label}</dd>
+                  <dd className="max-w-[11rem] text-xs leading-snug text-slate-500 dark:text-slate-400">{s.label}</dd>
                 </div>
               ))}
             </dl>
@@ -91,6 +91,12 @@ export default function Hero() {
                 </a>
               ))}
             </div>
+            <p className="mt-5 text-sm text-slate-600 dark:text-slate-400">
+              Or reach me directly:{" "}
+              <a href="#contact" className="font-semibold text-brand-600 hover:underline dark:text-brand-400">
+                contact details &darr;
+              </a>
+            </p>
           </div>
 
           {/* ---------- Portrait column ---------- */}

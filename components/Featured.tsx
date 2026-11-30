@@ -5,11 +5,12 @@
  * light mode too) so it reads like a TV spotlight. Left: outlet, headline,
  * facts and the watch button. Right: an on-air still with Joshua's name bar,
  * plus a smaller wide shot of the panel layered on top.
- * A slim row at the bottom points to the most-watched clip and the channels.
+ * The bottom shows the channel stats (components/SocialStats.tsx).
  * All text lives in content.featured / content.media.viralClip.
  */
 import { content } from "@/lib/content";
 import Reveal from "./Reveal";
+import SocialStats from "./SocialStats";
 
 const PlayIcon = ({ size = 18 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -19,9 +20,6 @@ const PlayIcon = ({ size = 18 }: { size?: number }) => (
 
 export default function Featured() {
   const f = content.featured;
-  const clip = content.media?.viralClip;
-  const yt = content.socials.find((s) => s.icon === "youtube");
-  const tt = content.socials.find((s) => s.icon === "tiktok");
 
   return (
     <section
@@ -122,44 +120,8 @@ export default function Featured() {
           </Reveal>
         </div>
 
-        {/* ---------- Slim creator row ---------- */}
-        {clip ? (
-          <Reveal delay={0.15}>
-            <div className="mt-16 flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
-              <a
-                href={clip.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-4"
-              >
-                <img
-                  src={clip.cover}
-                  alt=""
-                  loading="lazy"
-                  className="h-14 w-14 rounded-lg object-cover ring-1 ring-white/10"
-                />
-                <span>
-                  <span className="block text-sm text-slate-400">Also on Sir Vantes · {clip.views}</span>
-                  <span className="block font-semibold text-white transition group-hover:text-brand-300">
-                    {clip.title} <span aria-hidden="true">&rarr;</span>
-                  </span>
-                </span>
-              </a>
-              <div className="flex gap-3">
-                {yt ? (
-                  <a href={yt.href} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-white/15 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:border-brand-400 hover:text-white">
-                    YouTube
-                  </a>
-                ) : null}
-                {tt ? (
-                  <a href={tt.href} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-white/15 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:border-brand-400 hover:text-white">
-                    TikTok
-                  </a>
-                ) : null}
-              </div>
-            </div>
-          </Reveal>
-        ) : null}
+        {/* ---------- Channel stats: TikTok, Facebook, YouTube ---------- */}
+        <SocialStats />
       </div>
     </section>
   );
