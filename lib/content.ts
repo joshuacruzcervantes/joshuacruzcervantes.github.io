@@ -105,21 +105,21 @@ export const content = {
 
   /* ------------------------------------------------------------------ */
   /*  SOCIAL STATS  —  followers and total views per platform.           */
-  /*  Counted by hand from each profile on 2026-11-30:                   */
-  /*   TikTok: 9,971 followers; views summed from 24 of 29 videos        */
-  /*           (5 newest show no count yet) = 1,919,103, so "1.9M+".     */
-  /*   Facebook: 5.8K followers; 11 reels summed = 1,440,500.            */
-  /*   YouTube: 142 subscribers; channel total 12,765 views.             */
+  /*  Read 2026-12-18 from the Agent Office APIs (PKM growth log):       */
+  /*   TikTok: 10,780 followers; all 46 videos summed = 2,036,604.       */
+  /*   Facebook Page: 14,600 followers; 2,042,948 views (Page API).      */
+  /*   YouTube: 212 subscribers; channel total 17,557 views.             */
+  /*   Total views 4,097,109 = "4M+"; followers 25,592 = "25.5K".        */
   /*  Update these numbers by hand now and then.                         */
   /* ------------------------------------------------------------------ */
   socialStats: {
-    asOf: "November 30, 2026",
-    totalViews: "3.3M+",
-    totalFollowers: "15.9K",
+    asOf: "December 18, 2026",
+    totalViews: "4M+",
+    totalFollowers: "25.5K",
     platforms: [
-      { name: "TikTok", icon: "tiktok", handle: "@sirvantes.tt", href: "https://www.tiktok.com/@sirvantes.tt", followers: "9,971", followersLabel: "followers", views: "1.9M+" },
-      { name: "Facebook", icon: "facebook", handle: "sirvantes.fb", href: "https://www.facebook.com/sirvantes.fb", followers: "5.8K", followersLabel: "followers", views: "1.4M" },
-      { name: "YouTube", icon: "youtube", handle: "@ytsirvantes", href: "https://www.youtube.com/@ytsirvantes", followers: "142", followersLabel: "subscribers", views: "12.7K" },
+      { name: "TikTok", icon: "tiktok", handle: "@sirvantes.tt", href: "https://www.tiktok.com/@sirvantes.tt", followers: "10.7K", followersLabel: "followers", views: "2.0M" },
+      { name: "Facebook", icon: "facebook", handle: "sirvantes.fb", href: "https://www.facebook.com/sirvantes.fb", followers: "14.6K", followersLabel: "followers", views: "2.0M" },
+      { name: "YouTube", icon: "youtube", handle: "@ytsirvantes", href: "https://www.youtube.com/@ytsirvantes", followers: "212", followersLabel: "subscribers", views: "17.5K" },
     ],
   },
 
@@ -554,7 +554,7 @@ export const content = {
     headlineAccent: "field",
     // Proof numbers shown above the headline.
     stats: [
-      { value: "3.3M+", label: "social media views on my IT advice and lessons" },
+      { value: "4M+", label: "social media views on my IT advice and lessons" },
       { value: "6 yrs", label: "enterprise IT experience" },
       { value: "NET25", label: "national TV resource person" },
     ],
@@ -565,12 +565,27 @@ export const content = {
     subtext:
       "I teach networking, security, and systems from real enterprise work, and I build AI automations on the side.",
     // Small credential line above the headline: where you teach and study.
-    credentials: "IT Instructor at ACLC Baliuag · MSIT at PUP",
+    credentials: "IT Instructor at ACLC Baliuag · MSIT at PUP · 6 yrs enterprise IT",
+    // The three small cards under the hero photo (replace the old stats row).
+    cards: {
+      video: {
+        label: "Popular video",
+        title: "What is BSIT?",
+        meta: "122K views on Facebook",
+        href: "/blog/what-is-bsit-philippines-2026/",
+        image: "https://i.ytimg.com/vi/53fpopulFgM/mqdefault.jpg", // always the live YouTube thumbnail
+      },
+      numbers: { label: "My channels", value: "4M+", sub: "views · 25.5K followers", href: "/#channels" },
+      achievement: { label: "As seen on", value: "NET25", sub: "national TV guest on AI", href: "/#featured" },
+    },
     // Call-to-action buttons.
-    // Hero portrait: cutout on an SV-blue studio backdrop, shown in an arch frame.
-    // Formal portrait kept at /media/hero-portrait.jpg (used for SEO + blog avatar).
-    photo: "/media/hero-blue.jpg",
-    photoAlt: "Joshua Cervantes in a suit",
+    // Hero portrait: face bank #9 dressed in a suit (Gemini edit, 2026-12-18),
+    // cut out (no outline) on a blue/navy diagonal split (design #08, 80% zoom, shoulders faded),
+    // shown in an arch frame.
+    // Previous hero kept at /media/hero-blue.jpg. Formal portrait at
+    // /media/hero-portrait.jpg (used for SEO + blog avatar).
+    photo: "/media/hero-suit.jpg",
+    photoAlt: "Joshua Cervantes smiling, in a navy suit and tie",
     // The three "doors": one per audience. The first one is the main button.
     doors: [
       { label: "Hire me to teach", href: "/teaching-record/" },
@@ -687,11 +702,11 @@ export const content = {
     gallery: {
       heading: "Live teaching demo",
       caption:
-        "Delivering live IT lessons: slides, whiteboard, and a full class.",
+        "Delivering a live IT lesson in a computer lab: slides and whiteboard.",
       images: [
         {
           src: "/teaching/teaching-demo-1.jpg",
-          alt: "Joshua Cervantes presenting an IT lesson with slides to a class in a computer lab",
+          alt: "Joshua Cervantes presenting a network security lesson with slides in a computer lab",
         },
         {
           src: "/teaching/teaching-demo-2.jpg",
@@ -699,7 +714,7 @@ export const content = {
         },
         {
           src: "/teaching/teaching-demo-3.jpg",
-          alt: "Joshua Cervantes teaching a full class of students in a computer lab",
+          alt: "Joshua Cervantes explaining a lesson in front of the whiteboard in a computer lab",
         },
       ],
     },
@@ -1057,9 +1072,9 @@ export const content = {
       {
         role: "Full-Time Instructor",
         org: "Richwell Colleges, Incorporated, Plaridel, Bulacan",
-        period: "August to October 2026",
+        period: "2026",
         summary:
-          "Carried a full-time load of four subjects across nine sections in three degree programs. Class adviser to BSIS 3-2.",
+          "Carried a full-time load of four subjects across nine sections in three degree programs. Served as a class adviser.",
         subjects: [
           "Advanced Object-Oriented Programming and Data Structures (IS313C), BS Information Systems",
           "Usability Engineering (IS313B), BS Information Systems",

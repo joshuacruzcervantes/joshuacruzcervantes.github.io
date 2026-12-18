@@ -2,10 +2,11 @@
  * Hero
  * ----
  * Big-statement hero (layout inspired by nateherk.com):
- *   - Left: proof numbers, name + credential line, a huge headline with one
- *     accent word, one short sentence, then the three audience "doors"
- *     (first one is a solid button, the rest are text links).
- *   - Right: portrait over a soft brand-colored circle, fading out at the bottom.
+ *   - Left: name + credential line, a huge headline with one accent word,
+ *     one short sentence, then the three audience "doors" (first one is a
+ *     solid button, the rest are text links).
+ *   - Right: portrait in a rounded box, with 3 small proof cards under it
+ *     (popular video, channel reach, NET25). Data: content.hero.cards.
  * All text comes from content.hero in lib/content.ts.
  */
 import { content } from "@/lib/content";
@@ -13,6 +14,9 @@ import { content } from "@/lib/content";
 export default function Hero() {
   const { hero } = content;
   const [primary, ...secondary] = hero.doors;
+  const cards = hero.cards;
+  const cardCls =
+    "block rounded-2xl border border-slate-200 bg-white/80 p-3 transition hover:-translate-y-0.5 hover:border-brand-400 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-brand-500";
 
   return (
     <section
@@ -40,21 +44,8 @@ export default function Hero() {
         <div className="grid items-center gap-10 lg:grid-cols-[1.3fr_0.9fr] lg:gap-12">
           {/* ---------- Text column ---------- */}
           <div>
-            {/* Proof numbers */}
-            <dl className="flex flex-wrap gap-x-8 gap-y-4">
-              {hero.stats.map((s) => (
-                <div key={s.label}>
-                  <dt className="sr-only">{s.label}</dt>
-                  <dd className="font-sans text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                    {s.value}
-                  </dd>
-                  <dd className="max-w-[11rem] text-xs leading-snug text-slate-500 dark:text-slate-400">{s.label}</dd>
-                </div>
-              ))}
-            </dl>
-
             {/* Name + where I teach/study */}
-            <p className="mt-10 text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">
+            <p className="text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">
               {hero.name}
             </p>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{hero.credentials}</p>
@@ -99,14 +90,8 @@ export default function Hero() {
             </p>
           </div>
 
-          {/* ---------- Portrait column ---------- */}
-          <div className="relative mx-auto w-full max-w-sm lg:mx-0 lg:max-w-md">
-            {/* Soft brand glow behind the arch */}
-            <div
-              className="absolute -inset-6 rounded-t-full bg-brand-500/20 blur-3xl dark:bg-brand-500/15"
-              aria-hidden="true"
-            />
-            {/* Arch-framed photo: on set at NET25, studio blurred behind */}
+          {/* ---------- Portrait column: photo + 3 proof cards ---------- */}
+          <div className="relative mx-auto w-full max-w-md lg:mx-0">
             <img
               src={hero.photo}
               width={960}
@@ -114,8 +99,39 @@ export default function Hero() {
               fetchPriority="high"
               decoding="async"
               alt={hero.photoAlt}
-              className="relative aspect-[4/5] w-full rounded-t-full rounded-b-3xl object-cover shadow-2xl ring-1 ring-white/10"
+              className="relative aspect-square w-full rounded-3xl object-cover object-bottom shadow-2xl ring-1 ring-white/10"
             />
+
+            {/* Proof cards: a popular video, channel reach, TV feature */}
+            <div className="relative mt-3 grid grid-cols-3 gap-3">
+              <a href={cards.video.href} className={cardCls}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={cards.video.image}
+                  alt=""
+                  width={320}
+                  height={180}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-video w-full rounded-lg object-cover"
+                />
+                <span className="mt-2 block text-xs font-semibold leading-tight text-slate-900 dark:text-white">
+                  {cards.video.title}
+                </span>
+                <span className="block text-xs leading-tight text-slate-500 dark:text-slate-400">{cards.video.meta}</span>
+              </a>
+              {[cards.numbers, cards.achievement].map((c) => (
+                <a key={c.label} href={c.href} className={cardCls}>
+                  <span className="block text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+                    {c.label}
+                  </span>
+                  <span className="mt-2 block text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+                    {c.value}
+                  </span>
+                  <span className="mt-1 block text-xs leading-snug text-slate-500 dark:text-slate-400">{c.sub}</span>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>

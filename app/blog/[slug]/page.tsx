@@ -68,7 +68,7 @@ export default async function BlogPostPage({
     keywords: post.tags.join(", "),
     mainEntityOfPage: `${content.site.url}/blog/${post.slug}`,
     url: `${content.site.url}/blog/${post.slug}`,
-    image: post.cover ? `${content.site.url}${post.cover}` : undefined,
+    image: post.cover ? (post.cover.startsWith("/") ? `${content.site.url}${post.cover}` : post.cover) : undefined,
     author: { "@type": "Person", name: content.site.name, url: content.site.url },
     publisher: { "@type": "Person", name: content.site.name, url: content.site.url },
   };

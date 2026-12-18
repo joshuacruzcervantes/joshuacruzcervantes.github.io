@@ -28,7 +28,7 @@ export default function Featured() {
     >
       {/* Soft spotlight glow */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute right-[-10%] top-[-20%] h-[36rem] w-[36rem] rounded-full bg-brand-500/25 blur-3xl" />
+        <div className="absolute right-[-10%] top-[10%] h-[36rem] w-[36rem] rounded-full bg-brand-500/25 blur-3xl" />
         <div className="absolute bottom-[-10%] left-[-10%] h-[24rem] w-[24rem] rounded-full bg-brand-700/15 blur-3xl" />
       </div>
 
