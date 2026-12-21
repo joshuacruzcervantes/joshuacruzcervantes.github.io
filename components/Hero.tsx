@@ -5,7 +5,7 @@
  *   - Left: name + credential line, a huge headline with one accent word,
  *     one short sentence, then the three audience "doors" (first one is a
  *     solid button, the rest are text links).
- *   - Right: portrait in a rounded box, with 3 small proof cards under it
+ *   - Right: cutout portrait on a soft blue glow, with 3 small proof cards under it
  *     (popular video, channel reach, NET25). Data: content.hero.cards.
  * All text comes from content.hero in lib/content.ts.
  */
@@ -92,14 +92,19 @@ export default function Hero() {
 
           {/* ---------- Portrait column: photo + 3 proof cards ---------- */}
           <div className="relative mx-auto w-full max-w-md lg:mx-0">
+            {/* Soft blue glow behind the cutout photo (no box) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-[4%] top-[2%] aspect-square rounded-full bg-[radial-gradient(circle,rgb(59_130_246/0.55),rgb(37_99_235/0.22)_45%,transparent_70%)]"
+            />
             <img
               src={hero.photo}
-              width={960}
-              height={1200}
+              width={1024}
+              height={1024}
               fetchPriority="high"
               decoding="async"
               alt={hero.photoAlt}
-              className="relative aspect-square w-full rounded-3xl object-cover object-bottom shadow-2xl ring-1 ring-white/10"
+              className="relative aspect-square w-full object-cover object-bottom [mask-image:linear-gradient(to_bottom,black_88%,transparent)] dark:[mask-image:linear-gradient(to_bottom,black_74%,transparent)]"
             />
 
             {/* Proof cards: a popular video, channel reach, TV feature */}

@@ -579,13 +579,14 @@ export const content = {
       achievement: { label: "As seen on", value: "NET25", sub: "national TV guest on AI", href: "/#featured" },
     },
     // Call-to-action buttons.
-    // Hero portrait: face bank #9 dressed in a suit (Gemini edit, 2026-12-18),
-    // cut out (no outline) on a blue/navy diagonal split (design #08, 80% zoom, shoulders faded),
-    // shown in an arch frame.
-    // Previous hero kept at /media/hero-blue.jpg. Formal portrait at
-    // /media/hero-portrait.jpg (used for SEO + blog avatar).
-    photo: "/media/hero-suit.jpg",
-    photoAlt: "Joshua Cervantes smiling, in a navy suit and tie",
+    // Hero portrait: face bank #9 in a navy suit and white shirt (Gemini
+    // edit, 2026-12-21), background removed. Square, 1024 x 1024, transparent.
+    // The blue glow and bottom fade are added in components/Hero.tsx.
+    // Same photo with its charcoal background: /media/hero-headshot.jpg.
+    // Previous heroes kept at /media/hero-suit.jpg and /media/hero-blue.jpg.
+    // Formal portrait at /media/hero-portrait.jpg (used for SEO + blog avatar).
+    photo: "/media/hero-headshot-cutout.webp",
+    photoAlt: "Joshua Cervantes smiling, in a navy suit and white shirt",
     // The three "doors": one per audience. The first one is the main button.
     doors: [
       { label: "Hire me to teach", href: "/teaching-record/" },
