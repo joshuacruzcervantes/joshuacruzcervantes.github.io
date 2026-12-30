@@ -1,19 +1,17 @@
 /**
- * LEGACY REDIRECT — /shop → /support
- * ----------------------------------
- * The storefront was renamed from "Shop" to "Support". This real Next route
- * keeps old /shop links working on both the static (GitHub Pages) and the
- * live Next.js (Hostinger) hosts. Safe to delete once nothing points at /shop.
+ * OLD ADDRESS: /shop
+ * The old guides were removed (2026-12-30). This keeps old links working by
+ * sending visitors to the free reviewers on the quiz page.
  */
 import type { Metadata } from "next";
 import RedirectTo from "@/components/RedirectTo";
 
 export const metadata: Metadata = {
-  title: "Moved to Support | Joshua Cervantes",
-  alternates: { canonical: "/support" },
+  title: "Moved to Free Reviewers | Joshua Cervantes",
+  alternates: { canonical: "/quiz" },
   robots: { index: false, follow: true },
 };
 
-export default function ShopMoved() {
-  return <RedirectTo to="/support/" />;
+export default function Moved() {
+  return <RedirectTo to="/quiz/#reviewers" />;
 }

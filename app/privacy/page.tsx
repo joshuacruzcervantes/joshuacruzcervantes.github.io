@@ -11,8 +11,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { content } from "@/lib/content";
 
-const UPDATED = "November 22, 2026";
-const EMAIL = content.payment.email;
+const UPDATED = "December 30, 2026";
+const EMAIL = content.contact.email;
 
 export const metadata: Metadata = {
   title: `Privacy Policy | ${content.site.name}`,
@@ -55,6 +55,12 @@ export default function PrivacyPage() {
           This website does not use cookies, analytics or advertising trackers, and it does not ask you to
           create an account. If you contact me by email or through a linked Google Form, I receive only what
           you choose to send, and I use it only to reply to you.
+        </P>
+
+        <P>
+          Some pages save small settings in your own browser, such as light or dark mode, your quiz language
+          and your practice progress. They stay on your device, are never sent to me, and are removed when
+          you clear this site&apos;s data in your browser.
         </P>
 
         <H2>2. Agent Office (my private dashboard)</H2>

@@ -3,8 +3,7 @@
 /**
  * RedirectTo
  * ----------
- * Client-side redirect used by the legacy /shop routes after the storefront
- * was renamed to /support. Rendered by a real Next page (not a static file in
+ * Client-side redirect used by the old /guide, /support and /shop addresses. Rendered by a real Next page (not a static file in
  * /public), so it resolves as an actual route on BOTH hosting setups:
  *   - GitHub Pages (static export)
  *   - the live Next.js server on Hostinger
@@ -22,7 +21,7 @@ export default function RedirectTo({ to }: { to: string }) {
       <p className="text-slate-600 dark:text-slate-300">
         This page has moved.{" "}
         <a href={to} className="font-semibold text-brand-600 underline dark:text-brand-400">
-          Continue to {to} →
+          Continue to the free reviewers →
         </a>
       </p>
     </main>

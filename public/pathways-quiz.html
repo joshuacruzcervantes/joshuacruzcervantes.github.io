@@ -3,368 +3,181 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alin sa 4 na Landas ang Bagay Sa'yo? — Sir Vantes</title>
-<meta name="description" content="Sagutin ang 6 na tanong at alamin kung alin sa apat na landas — TESDA NC, Dual Training System, Ladderized Program, o College Diploma — ang bagay sa sitwasyon mo ngayon.">
-<meta name="og:title" content="Alin sa 4 na Landas ang Bagay Sa'yo? — Sir Vantes">
-<meta name="og:description" content="6 na tanong. Instant result. TESDA, DTS, Ladderized, o College Diploma — alin ang bagay sa'yo?">
-<meta name="og:type" content="website">
-<style>
-  :root{
-    --brand-50:#eef6ff; --brand-100:#d9ebff; --brand-400:#59a5ff;
-    --brand-500:#3182f6; --brand-600:#1f66e0; --brand-700:#1a52b8;
-    --white:#ffffff;
-    --slate-50:#f8fafc; --slate-100:#f1f5f9; --slate-200:#e2e8f0;
-    --slate-300:#cbd5e1; --slate-400:#94a3b8; --slate-500:#64748b;
-    --slate-600:#475569; --slate-700:#334155; --slate-800:#1e293b;
-    --slate-900:#0f172a; --slate-950:#020617;
-    --bg:var(--slate-50); --panel:var(--white); --panel2:var(--slate-50);
-    --border:var(--slate-200); --heading:var(--slate-900); --text:var(--slate-700);
-    --mute:var(--slate-500); --accent:var(--brand-600); --accent-strong:var(--brand-500);
-    --on-accent:#ffffff;
-    --shadow:0 1px 2px 0 rgba(15,23,42,.06), 0 1px 3px 0 rgba(15,23,42,.08);
-    --shadow-hover:0 8px 24px -6px rgba(15,23,42,.15);
-    --warn:#c2410c;
-    --mono:var(--font-mono,ui-monospace),"SFMono-Regular",Menlo,Consolas,monospace;
-    --sans:var(--font-sans,-apple-system),"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:var(--slate-950); --panel:var(--slate-900); --panel2:#0f1a2e;
-      --border:var(--slate-800); --heading:#ffffff; --text:var(--slate-200);
-      --mute:var(--slate-400); --accent:var(--brand-400); --accent-strong:var(--brand-500);
-      --shadow:0 1px 2px 0 rgba(0,0,0,.4); --shadow-hover:0 8px 24px -6px rgba(0,0,0,.6);
-      --warn:#fb923c;
-    }
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  html,body{background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
-  body{min-height:100vh;display:flex;justify-content:center;padding:32px 16px 72px}
-  .wrap{width:100%;max-width:680px}
-
-  .term-line{font-family:var(--mono);color:var(--mute);font-size:13px;margin-bottom:24px}
-  .term-line .g{color:var(--accent);font-weight:600}
-  .kicker{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.06em;
-    text-transform:uppercase;color:var(--accent);margin-bottom:10px}
-  h1{font-size:clamp(28px,6vw,42px);font-weight:700;line-height:1.15;
-    letter-spacing:-.02em;color:var(--heading);margin-bottom:12px}
-  h1 .g{color:var(--accent)}
-  .sub{color:var(--mute);font-size:clamp(15px,3.5vw,18px);line-height:1.6;margin-bottom:28px}
-
-  .card{background:var(--panel);border:1px solid var(--border);
-    border-radius:16px;padding:28px 24px;box-shadow:var(--shadow)}
-  .progress{display:flex;align-items:center;gap:12px;margin-bottom:22px;
-    font-family:var(--mono);font-size:12.5px;color:var(--mute)}
-  .bar{flex:1;height:6px;background:var(--slate-200);border-radius:99px;overflow:hidden}
-  @media (prefers-color-scheme: dark){.bar{background:var(--slate-800)}}
-  .bar > i{display:block;height:100%;width:0;background:var(--accent-strong);
-    border-radius:99px;transition:width .35s ease}
-  .qlabel{font-family:var(--mono);color:var(--accent);font-size:12.5px;
-    font-weight:600;margin-bottom:12px;text-transform:uppercase;letter-spacing:.04em}
-  .qtext{font-size:clamp(19px,4.5vw,24px);font-weight:700;line-height:1.3;
-    color:var(--heading);margin-bottom:24px}
-
-  .opts{display:flex;flex-direction:column;gap:12px}
-  .opt{display:flex;align-items:center;gap:14px;text-align:left;
-    background:var(--panel2);border:1px solid var(--border);border-radius:12px;
-    padding:16px 18px;color:var(--text);font-size:16px;font-family:inherit;
-    cursor:pointer;transition:.15s;width:100%}
-  .opt:hover{border-color:var(--accent-strong);
-    box-shadow:0 0 0 3px rgba(49,130,246,.12);transform:translateY(-1px)}
-  .opt .k{display:inline-flex;align-items:center;justify-content:center;
-    width:28px;height:28px;border-radius:8px;background:var(--brand-50);
-    color:var(--accent);font-family:var(--mono);font-weight:700;font-size:14px;flex-shrink:0}
-  @media (prefers-color-scheme: dark){.opt .k{background:rgba(49,130,246,.15)}}
-
-  .nav{display:flex;justify-content:space-between;margin-top:22px}
-  .back{background:none;border:none;color:var(--mute);font-family:var(--mono);
-    font-size:14px;cursor:pointer;padding:8px 4px;transition:.15s}
-  .back:hover{color:var(--accent)}
-  .back[disabled]{opacity:0;pointer-events:none}
-
-  .rlabel{font-family:var(--sans);color:var(--accent);font-size:13px;font-weight:600;
-    letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
-  .result h2{font-size:clamp(26px,7vw,42px);font-weight:800;letter-spacing:-.02em;
-    margin-bottom:6px;color:var(--accent)}
-  .result .role{color:var(--mute);font-size:16px;line-height:1.55;margin-bottom:22px}
-  .runner-up{font-size:14px;color:var(--mute);margin:-14px 0 22px}
-  .runner-up b{color:var(--heading);font-weight:600}
-
-  .block{background:var(--panel);border:1px solid var(--border);border-radius:12px;
-    padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow)}
-  .block h3{font-family:var(--sans);font-size:12px;color:var(--mute);font-weight:700;
-    letter-spacing:.06em;margin-bottom:10px;text-transform:uppercase}
-  .block p{font-size:15px;line-height:1.6;color:var(--text)}
-
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{font-size:13px;font-weight:500;background:var(--slate-100);border-radius:99px;
-    padding:6px 12px;color:var(--slate-700)}
-  @media (prefers-color-scheme: dark){.chip{background:var(--slate-800);color:var(--slate-300)}}
-
-  .linklist{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:10px}
-  .linklist li a{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--accent);
-    text-decoration:none;line-height:1.4}
-  .linklist li a:hover{text-decoration:underline}
-  .linklist li a .arrow{flex-shrink:0}
-
-  .disclaimer{font-size:13.5px;color:var(--mute);margin:18px 0 22px;line-height:1.6}
-  .disclaimer b{color:var(--warn);font-weight:600}
-
-  .cta{display:flex;flex-direction:column;gap:12px}
-  .btn{display:block;text-align:center;text-decoration:none;padding:14px 18px;
-    border-radius:12px;font-weight:600;font-size:16px;font-family:inherit;
-    cursor:pointer;border:1px solid transparent;transition:.15s}
-  .btn.primary{background:var(--accent-strong);color:var(--on-accent);border-color:var(--accent-strong)}
-  .btn.primary:hover{background:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow-hover)}
-  .btn.ghost{background:transparent;color:var(--text);border-color:var(--border)}
-  .btn.ghost:hover{border-color:var(--accent-strong);color:var(--accent)}
-
-  .footer{text-align:center;color:var(--mute);font-size:12.5px;margin-top:28px}
-  .footer a{color:var(--accent);text-decoration:none}
-  .footer a:hover{text-decoration:underline}
-  .hidden{display:none}
-  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
+<title>Alin sa 4 na Landas ang Bagay Sa'yo? | Sir Vantes</title>
+<meta name="description" content="6 na tanong, instant result. TESDA NC, Dual Training System, Ladderized Program, o College Diploma: alin ang bagay sa'yo? English, Tagalog, o Taglish.">
+<meta property="og:title" content="Alin sa 4 na Landas ang Bagay Sa'yo? | Sir Vantes">
+<meta property="og:description" content="6 na tanong, instant result. TESDA NC, Dual Training System, Ladderized Program, o College Diploma: alin ang bagay sa'yo? English, Tagalog, o Taglish.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/quiz-common.css">
 </head>
 <body>
-<div class="wrap">
-  <div class="term-line">sirvantes@studio ~ % <span class="g">./4-landas-sa-tech.sh</span></div>
+<main class="wrap" id="app">
+  <h1>Alin sa apat na landas ang bagay sa'yo?</h1>
+  <p class="sub">TESDA NC, Dual Training System, Ladderized Program, o College Diploma. 6 na tanong lang.</p>
+</main>
 
-  <!-- INTRO / QUIZ -->
-  <div id="quiz">
-    <p class="kicker">4 na landas · TESDA / DTS / Ladderized / College</p>
-    <h1>Alin sa apat na landas ang <span class="g">bagay sa'yo?</span></h1>
-    <p class="sub">TESDA NC, Dual Training System, Ladderized Program, o College Diploma — magkaiba ang tulin, gastos, at destinasyon. 6 na tanong lang. Walang tama o mali.</p>
-    <div class="card">
-      <div class="progress">
-        <span id="pcount">01 / 06</span>
-        <span class="bar"><i id="pbar"></i></span>
-      </div>
-      <div class="qlabel" id="qlabel">&gt; TANONG 1</div>
-      <div class="qtext" id="qtext"></div>
-      <div class="opts" id="opts"></div>
-      <div class="nav">
-        <button class="back" id="backBtn" disabled>&larr; balik</button>
-        <span></span>
-      </div>
-    </div>
-    <div class="footer">Sir Vantes · Tagalog IT Real Talk</div>
-  </div>
-
-  <!-- RESULT -->
-  <div id="result" class="result hidden">
-    <p class="rlabel">Ang bagay sa'yong landas</p>
-    <h2 id="rName"></h2>
-    <p class="role" id="rRole"></p>
-    <p class="runner-up" id="rRunner"></p>
-
-    <div class="block">
-      <h3>Ano ito</h3>
-      <p id="rWhat"></p>
-    </div>
-    <div class="block">
-      <h3>Bakit bagay sa'yo</h3>
-      <p id="rWhy"></p>
-    </div>
-    <div class="block">
-      <h3>Mga posibleng trabaho / kalalabasan</h3>
-      <div class="chips" id="rCareers"></div>
-    </div>
-    <div class="block">
-      <h3>Paano at saan mag-check</h3>
-      <p id="rSteps"></p>
-      <ul class="linklist" id="rLinks"></ul>
-    </div>
-
-    <p class="disclaimer"><b>Tandaan:</b> gabay lang ito, hindi final na sagot — ang huling desisyon at karagdagang research ay nasa kamay mo pa rin. Nagkakaiba rin ang accreditation, admission requirements, at policy per school o training provider, kaya i-verify mo pa rin mismo sa admissions office bago mag-decide.</p>
-
-    <div class="cta">
-      <a class="btn primary" id="ytBtn" href="https://www.youtube.com/@ytsirvantes?sub_confirmation=1" target="_blank" rel="noopener">▶ Mag-subscribe sa YouTube</a>
-      <a class="btn ghost" id="ttBtn" href="https://www.tiktok.com/@sirvantes.tt" target="_blank" rel="noopener">♪ Mag-follow sa TikTok</a>
-      <button class="btn ghost" id="restart">↻ Ulitin ang quiz</button>
-    </div>
-    <div class="footer">Sir Vantes · <a href="https://joshuacervantes.online" target="_blank" rel="noopener">joshuacervantes.online</a></div>
-  </div>
-</div>
-
+<script src="/quiz-common.js"></script>
 <script>
-const COURSES = {
-  tesda: {
-    name: "TESDA National Certificate",
-    role: "Ang Motor — mabilis makuha, mabilis kang makarating sa trabaho, pero may ceiling.",
-    what: "Karamihan ng NC I/II ay ilang linggo hanggang 6 na buwan lang. May mas mahabang NC III/IV depende sa specialization (hal. automotive, animation) na pwedeng umabot ng ilang buwan hanggang isang taon. Puro hard skills ang pokus.",
-    why: "Kailangan mo ng trabaho ngayon din, o gusto mong mag-focus muna sa isang specific na skill nang walang matagal na pag-aaral.",
-    careers: ["Specialized Technician", "Skilled Trade Worker", "Abroad-ready technical roles"],
-    steps: "Pumunta sa opisyal na TESDA site o sa pinakamalapit na TESDA-accredited training center. Itanong kung anong NC program meron, gaano katagal, at magkano — i-verify ang accreditation bago mag-enroll.",
-    links: [
-      { label: "TESDA — opisyal na website", href: "https://www.tesda.gov.ph" },
-      { label: "TESDA — Assessment & Certification FAQs (tagal, validity ng NC)", href: "https://www.tesda.gov.ph/About/Tesda/127" }
-    ]
+// Every text is [English, Tagalog, Taglish]. See quiz-common.js.
+startQuiz({
+  command: "4-landas-sa-tech.sh",
+  closeGap: 2,
+  pageTitle: ["Which of the 4 Paths Fits You?", "Alin sa 4 na Landas ang Bagay Sa'yo?", "Alin sa 4 na Path ang Bagay Sa'yo?"],
+  kicker: ["4 paths · TESDA / DTS / Ladderized / College", "4 na landas · TESDA / DTS / Ladderized / Kolehiyo", "4 na path · TESDA / DTS / Ladderized / College"],
+  title: [
+    `Which of the four paths <span class="g">fits you?</span>`,
+    `Alin sa apat na landas ang <span class="g">bagay sa'yo?</span>`,
+    `Alin sa apat na path ang <span class="g">bagay sa'yo?</span>`],
+  intro: [
+    "TESDA NC, Dual Training System, Ladderized Program, or College Diploma. Each has a different speed, cost, and destination. Just 6 questions, with no right or wrong answers.",
+    "TESDA NC, Dual Training System, Ladderized Program, o diploma sa kolehiyo. Magkakaiba ang bilis, gastos, at patutunguhan. 6 na tanong lang. Walang tama o mali.",
+    "TESDA NC, Dual Training System, Ladderized Program, o College Diploma. Iba-iba ang bilis, gastos, at destination. 6 questions lang. Walang tama o mali."],
+  resultLabel: ["The path that fits you", "Ang landas na bagay sa'yo", "Ang path na bagay sa'yo"],
+  blocks: [
+    { key: "what", label: ["What it is", "Ano ito", "Ano ito"] },
+    { key: "why", label: ["Why it fits you", "Bakit bagay sa'yo", "Bakit bagay sa'yo"] },
+    { key: "careers", style: "chips", label: ["Where it can lead", "Mga posibleng trabaho", "Mga possible na trabaho"] },
+    { key: "steps", links: "links", label: ["How and where to check", "Paano at saan magtatanong", "Paano at saan mag-check"] },
+  ],
+  note: [
+    "this is only a guide, not a final answer. The decision and the extra research are still yours. Accreditation, admission requirements, and policies differ per school or training provider, so confirm with the admissions office before you decide.",
+    "gabay lang ito, hindi pinal na sagot. Nasa iyo pa rin ang desisyon at ang dagdag na pagsasaliksik. Magkakaiba ang akreditasyon, mga kailangan sa pagpasok, at patakaran ng bawat paaralan o training provider, kaya magtanong muna sa admissions office bago magpasya.",
+    "guide lang ito, hindi final na sagot. Nasa iyo pa rin ang decision at ang extra research. Iba-iba ang accreditation, admission requirements, at policy ng bawat school o training provider, kaya i-verify mo muna sa admissions office bago ka mag-decide."],
+  results: {
+    tesda: {
+      name: "TESDA National Certificate",
+      role: [
+        "The Motorcycle: quick to get and quick to bring you to a job, but it has a ceiling.",
+        "Ang Motor: mabilis makuha at mabilis kang dadalhin sa trabaho, pero may hangganan.",
+        "Ang Motor: mabilis makuha, mabilis kang makakarating sa trabaho, pero may ceiling."],
+      what: [
+        "Most NC I/II programs take only a few weeks to 6 months. Some NC III/IV programs are longer depending on the specialization (for example automotive or animation) and can take several months to a year. The focus is all hard skills.",
+        "Karamihan ng NC I/II ay ilang linggo hanggang 6 na buwan lang. May mas mahabang NC III/IV depende sa larangan (halimbawa, automotive o animation) na puwedeng umabot ng ilang buwan hanggang isang taon. Puro kasanayan sa mismong trabaho ang tinututukan.",
+        "Karamihan ng NC I/II ay ilang linggo hanggang 6 months lang. May mas mahabang NC III/IV depende sa specialization (halimbawa, automotive o animation) na pwedeng umabot ng ilang buwan hanggang isang taon. Puro hard skills ang focus."],
+      why: [
+        "You need a job right away, or you want to focus on one specific skill first without years of study.",
+        "Kailangan mo na ng trabaho ngayon, o gusto mo munang tumutok sa isang kasanayan nang hindi nag-aaral nang matagal.",
+        "Kailangan mo ng trabaho ngayon na, o gusto mong mag-focus muna sa isang specific na skill nang hindi nag-aaral nang matagal."],
+      careers: [
+        ["Specialized Technician", "Espesyalistang technician", "Specialized Technician"],
+        ["Skilled Trade Worker", "Bihasang manggagawa", "Skilled Trade Worker"],
+        ["Technical roles abroad", "Teknikal na trabaho sa ibang bansa", "Technical roles abroad"]],
+      steps: [
+        "Go to the official TESDA site or the nearest TESDA-accredited training center. Ask which NC programs they offer, how long they take, and how much they cost. Verify the accreditation before you enroll.",
+        "Pumunta sa opisyal na website ng TESDA o sa pinakamalapit na training center na accredited ng TESDA. Itanong kung anong mga NC program ang mayroon, gaano katagal, at magkano. Tiyakin muna ang akreditasyon bago magpalista.",
+        "Pumunta sa official TESDA site o sa pinakamalapit na TESDA-accredited training center. Itanong kung anong NC programs ang meron, gaano katagal, at magkano. I-verify ang accreditation bago mag-enroll."],
+      links: [
+        [["TESDA: official website", "TESDA: opisyal na website", "TESDA: official website"], "https://www.tesda.gov.ph"],
+        [["TESDA: Assessment and Certification FAQs (length, NC validity)", "TESDA: mga tanong tungkol sa Assessment at Certification (tagal, bisa ng NC)", "TESDA: Assessment and Certification FAQs (tagal, validity ng NC)"], "https://www.tesda.gov.ph/About/Tesda/127"]],
+    },
+    dts: {
+      name: "Dual Training System (DTS)",
+      role: [
+        "The Taxi: you already earn while you are still learning.",
+        "Ang Taxi: kumikita ka na habang nag-aaral pa.",
+        "Ang Taxi: kumikita ka na habang natututo pa."],
+      what: [
+        "40% school and 60% actual work in a company (RA 7686). You get an allowance while studying and priority consideration in hiring after training, but a job is not guaranteed. It is more common for hardware, electronics, and industrial technical roles than for pure software development.",
+        "40% sa paaralan at 60% aktuwal na trabaho sa isang kompanya (RA 7686). May allowance habang nag-aaral at inuuna ka sa pagkuha ng empleyado pagkatapos ng training, pero hindi ito garantisado. Mas karaniwan ito sa hardware, electronics, at gawaing pang-industriya kaysa sa purong software development.",
+        "40% school, 60% actual work sa isang company (RA 7686). May allowance habang nag-aaral at priority ka sa hiring pagkatapos ng training, pero hindi guaranteed. Mas common ito sa hardware, electronics, at industrial technical roles, hindi sa pure software development."],
+      why: [
+        "You want income while you study, and you enjoy hands-on, hardware, or industrial technical work.",
+        "Gusto mong kumita habang nag-aaral, at mahilig ka sa gawaing ginagamitan ng kamay, hardware, o makina.",
+        "Gusto mong may kita habang nag-aaral, at mahilig ka sa hands-on, hardware, o industrial technical work."],
+      careers: ["Industrial Technician", "Electronics Technician", ["Hardware / Manufacturing roles", "Trabaho sa hardware o pabrika", "Hardware / Manufacturing roles"]],
+      steps: [
+        "Look for a company or training center with a DTS program in the field you want. Ask about admission requirements because they differ per provider. For example, Dualtech accepts male students only.",
+        "Maghanap ng kompanya o training center na may DTS program sa larangang gusto mo. Itanong ang mga kailangan sa pagpasok dahil magkakaiba ito. Halimbawa, mga lalaking estudyante lang ang tinatanggap ng Dualtech.",
+        "Maghanap ng company o training center na may DTS program sa field na gusto mo. Itanong ang admission requirements dahil iba-iba ito per provider. Halimbawa, ang Dualtech ay para lang sa male students."],
+      links: [
+        [["RA 7686: Dual Training System Act (full law)", "RA 7686: Dual Training System Act (buong batas)", "RA 7686: Dual Training System Act (buong batas)"], "https://lawphil.net/statutes/repacts/ra1994/ra_7686_1994.html"],
+        [["Dualtech Training Center (sample DTS provider)", "Dualtech Training Center (halimbawa ng nag-aalok ng DTS)", "Dualtech Training Center (example ng DTS provider)"], "https://www.dualtech.org.ph/"]],
+    },
+    ladder: {
+      name: "Ladderized Education Program",
+      role: [
+        "The Upgradeable Vehicle: start with a certificate, then upgrade to a degree someday.",
+        "Ang Sasakyang Naa-upgrade: magsimula sa sertipiko, saka ituloy sa degree balang araw.",
+        "Ang Upgradeable Vehicle: magsimula sa cert, tapos i-upgrade sa degree balang araw."],
+      what: [
+        "You earn a Tech-Voc certificate in the first year or two and can already work, then finish the remaining years to become a full college graduate. It only counts if that specific school and program has a real CHED + TESDA-accredited ladderized pathway (RA 10647). It is not automatic everywhere.",
+        "Kukuha ka muna ng sertipikong Tech-Voc sa unang isa o dalawang taon at puwede ka nang magtrabaho, saka mo tatapusin ang natitirang mga taon para makapagtapos ng kolehiyo. May bisa lang ito kung ang mismong paaralan at programa ay may tunay na ladderized pathway na accredited ng CHED at TESDA (RA 10647). Hindi ito awtomatiko sa lahat ng paaralan.",
+        "Kukuha ka muna ng Tech-Voc certificate sa unang isa o dalawang taon, pwede ka nang magtrabaho, tapos itutuloy mo ang natitirang years para maging college graduate. Valid lang ito kung ang mismong school at program ay may totoong CHED + TESDA-accredited ladderized pathway (RA 10647). Hindi ito automatic sa lahat ng school."],
+      why: [
+        "You want to start earning or working soon, but you also plan to finish a full degree someday.",
+        "Gusto mong kumita o magtrabaho agad, pero balak mo ring tapusin ang buong degree balang araw.",
+        "Gusto mong kumita o magtrabaho agad, pero may plan ka ring tapusin ang buong degree balang araw."],
+      careers: [
+        ["Tech-Voc certified worker, then degree holder", "Manggagawang may sertipiko, saka may degree", "Tech-Voc certified worker, tapos degree holder"],
+        ["Flexible way back into college", "Mas madaling pagbalik sa kolehiyo", "Flexible na pagbalik sa college"]],
+      steps: [
+        "Do not take just any TESDA course. Go to the admissions office of your target college and ask if they really have a CHED + TESDA-accredited ladderized pathway for the specific program you want.",
+        "Huwag basta kumuha ng kahit anong kurso sa TESDA. Pumunta sa admissions office ng kolehiyong gusto mo at itanong kung mayroon talaga silang ladderized pathway na accredited ng CHED at TESDA para sa programang gusto mo.",
+        "Huwag basta kumuha ng kahit anong TESDA course. Pumunta sa admissions office ng target college mo at itanong kung meron talaga silang CHED + TESDA-accredited ladderized pathway para sa specific program na gusto mo."],
+      links: [
+        [["TESDA: Ladderized Education Program overview", "TESDA: tungkol sa Ladderized Education Program", "TESDA: Ladderized Education Program overview"], "https://www.tesda.gov.ph/About/TESDA/87"],
+        [["RA 10647: Ladderized Education Act (summary)", "RA 10647: Ladderized Education Act (buod)", "RA 10647: Ladderized Education Act (summary)"], "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/60553"]],
+    },
+    college: {
+      name: ["Traditional College Diploma", "Diploma sa Kolehiyo", "Traditional College Diploma"],
+      role: [
+        "The Commercial Flight: a long trip, but it goes the farthest.",
+        "Ang Eroplano: matagal ang biyahe, pero ito ang pinakamalayo ang mararating.",
+        "Ang Commercial Flight: matagal ang biyahe, pero pinakamalayo ang destination."],
+      what: [
+        "4 to 5 years, with minor subjects that are not all related to tech. Tuition is free in State Universities (RA 10931), but with conditions: you need to keep good grades and finish within the prescribed period, or you lose the subsidy.",
+        "4 hanggang 5 taon, at may mga minor subject na hindi lahat may kinalaman sa teknolohiya. Libre ang matrikula sa mga State University (RA 10931), pero may kondisyon: kailangan mong mapanatili ang magandang grado at makatapos sa itinakdang panahon. Kung hindi, mawawala ang libreng matrikula.",
+        "4 to 5 years, at may minor subjects na hindi lahat related sa tech. Libre ang tuition sa mga State University (RA 10931), pero may kondisyon: kailangan mong i-maintain ang magandang grades at matapos sa loob ng prescribed period. Kung hindi, mawawala ang subsidy."],
+      why: [
+        "You have the time, you are aiming for top corporate management or senior roles, and you can follow the full timeline of a degree program.",
+        "May oras ka, gusto mong makarating sa mataas na posisyon sa kompanya, at kaya mong tapusin ang buong haba ng isang degree program.",
+        "May oras ka, target mo ang top corporate management o senior roles, at kaya mong sundin ang buong timeline ng isang degree program."],
+      careers: [
+        ["Corporate / management track", "Pamamahala sa kompanya", "Corporate / management track"],
+        ["Senior executive path", "Mataas na posisyon sa kompanya", "Senior executive path"],
+        ["Widest long-term options", "Pinakamaraming pagpipilian sa hinaharap", "Pinakamaraming long-term options"]],
+      steps: [
+        "Choose a State University or college, check the admission requirements, and understand the free tuition conditions well (retention grade, prescribed period) so you do not lose your subsidy.",
+        "Pumili ng State University o kolehiyo, alamin ang mga kailangan sa pagpasok, at intindihing mabuti ang mga kondisyon ng libreng matrikula (kailangang grado at itinakdang panahon) para hindi ito mawala sa'yo.",
+        "Pumili ng State University o college, i-check ang admission requirements, at intindihin mabuti ang conditions ng free tuition (retention grade, prescribed period) para hindi mawala ang subsidy mo."],
+      links: [
+        [["RA 10931: Free Tuition Law (full law)", "RA 10931: batas sa libreng matrikula (buong batas)", "RA 10931: Free Tuition Law (buong batas)"], "https://lawphil.net/statutes/repacts/ra2017/ra_10931_2017.html"],
+        ["CHED: Commission on Higher Education", "https://ched.gov.ph"]],
+    },
   },
-  dts: {
-    name: "Dual Training System (DTS)",
-    role: "Ang Taxi — kumikita ka na habang natututo pa.",
-    what: "40% school, 60% actual work sa isang kumpanya (RA 7686). May allowance habang nag-aaral, at priority consideration sa hiring pagkatapos ng training — hindi guaranteed. Mas madalas ito para sa hardware, electronics, at industrial technical roles, hindi pure software development.",
-    why: "Gusto mong may kita habang nag-aaral, at mahilig ka sa hands-on, hardware, o industrial technical work.",
-    careers: ["Industrial Technician", "Electronics Technician", "Hardware / Manufacturing roles"],
-    steps: "Maghanap ng kumpanya o training center na may DTS program sa larangang gusto mo. Tanungin ang admission requirements dahil nagkakaiba ito per provider — halimbawa, ang Dualtech ay para lang sa male students.",
-    links: [
-      { label: "RA 7686 — Dual Training System Act (buong batas)", href: "https://lawphil.net/statutes/repacts/ra1994/ra_7686_1994.html" },
-      { label: "Dualtech Training Center (halimbawa ng DTS provider)", href: "https://www.dualtech.org.ph/" }
-    ]
-  },
-  ladder: {
-    name: "Ladderized Education Program",
-    role: "Ang Upgradeable Vehicle — magsimula sa cert, i-upgrade sa degree balang araw.",
-    what: "Kukuha ka muna ng Tech-Voc certificate sa unang taon o dalawa, makakapagtrabaho ka na agad, tapos itutuloy mo ang natitirang taon para maging full college graduate. Valid lang ito kung ang specific na school at program ay may tunay na CHED + TESDA-accredited ladderized pathway (RA 10647) — hindi ito automatic saanman.",
-    why: "Gusto mong magsimula agad kumita o magtrabaho, pero may plano ka ring tapusin ang buong degree balang araw.",
-    careers: ["Tech-Voc certified worker → degree holder", "Flexible re-entry papuntang kolehiyo"],
-    steps: "Huwag basta kumuha ng kahit anong TESDA course. Pumunta sa admissions office ng target college at itanong kung meron talaga silang CHED + TESDA-accredited ladderized pathway para sa specific program na gusto mo.",
-    links: [
-      { label: "TESDA — Ladderized Education Program overview", href: "https://www.tesda.gov.ph/About/TESDA/87" },
-      { label: "RA 10647 — Ladderized Education Act (summary)", href: "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/60553" }
-    ]
-  },
-  college: {
-    name: "Traditional College Diploma",
-    role: "Ang Commercial Flight — matagal ang biyahe, pero pinakamalayo ang destinasyon.",
-    what: "4 hanggang 5 taon, may minor subjects na hindi lahat kaugnay sa tech. Libre ang tuition sa mga State University (RA 10931), pero may kondisyon — kailangan mong mapanatili ang magandang grado at matapos sa loob ng prescribed period, kung hindi mawawala ang subsidy.",
-    why: "May oras ka, target mo ang top corporate management o senior roles, at kaya mong sundin ang buong timeline ng isang degree program.",
-    careers: ["Corporate / management track", "Senior Executive path", "Pinakamalawak na long-term options"],
-    steps: "Pumili ng State University o kolehiyo, i-check ang admission requirements, at intindihin mabuti ang mga kondisyon ng free tuition (retention grade, prescribed period) para hindi mawala ang subsidy mo.",
-    links: [
-      { label: "RA 10931 — Free Tuition Law (buong batas)", href: "https://lawphil.net/statutes/repacts/ra2017/ra_10931_2017.html" },
-      { label: "CHED — Commission on Higher Education", href: "https://ched.gov.ph" }
-    ]
-  }
-};
-
-const QUESTIONS = [
-  { q: "Ano ang priority mo ngayon?", a: [
-    ["Kailangan ko ng trabaho ASAP", {tesda:2}],
-    ["Gusto kong may kita habang nag-aaral pa", {dts:2}],
-    ["Gusto kong magsimula agad, pero tapusin din balang araw ang degree", {ladder:2}],
-    ["Kaya kong maghintay at mag-focus muna sa pag-aaral", {college:2}]
-  ]},
-  { q: "Gaano ka ka-gipit sa budget ngayon?", a: [
-    ["Sobrang gipit — kailangan ng mabilis at mura", {tesda:2}],
-    ["Kailangan ko ng allowance o kita habang nag-aaral", {dts:2}],
-    ["Kaya kong mag-invest ng panahon kung may connect sa degree sa huli", {ladder:2}],
-    ["May pambili ako ng oras, lalo na't libre sa State U", {college:2}]
-  ]},
-  { q: "Anong klaseng trabaho ang gusto mong makuha pagkatapos?", a: [
-    ["Specialized technical o hardware role, kahit abroad agad", {tesda:2}],
-    ["Hardware, electronics, o industrial role habang natututo", {dts:2}],
-    ["Tech-voc muna, pero balak ko rin makakuha ng IT degree sa huli", {ladder:2}],
-    ["Corporate, software, o management track", {college:2}]
-  ]},
-  { q: "Saan mo makikita ang sarili mo sa loob ng 10 taon?", a: [
-    ["Skilled tradesman o technician, kumikita agad", {tesda:2}],
-    ["Solidong technical career sa isang malaking kumpanya", {dts:2}],
-    ["May degree na rin at nakapagsimula na ng career habang nag-aaral", {ladder:2}],
-    ["Senior Manager o Director sa isang kumpanya", {college:2}]
-  ]},
-  { q: "Handa ka bang mag-research kung aling school o provider ang tama para sa'yo?", a: [
-    ["Ayoko nang maghintay, basta may trabaho agad", {tesda:2}],
-    ["Handa akong maghanap ng tamang DTS provider para sa larangan ko", {dts:2}],
-    ["Handa akong mag-research kung aling school may tunay na accredited ladderized program", {ladder:2}],
-    ["Kaya kong sundin ang buong prescribed timeline ng isang degree program", {college:2}]
-  ]},
-  { q: "Alin dito ang pinaka-realistic para sa'yo ngayon?", a: [
-    ["Kumuha ng NC certificate sa loob ng ilang buwan", {tesda:2}],
-    ["Mag-apply sa isang DTS o dual training program", {dts:2}],
-    ["Maghanap ng school na may tunay na ladderized pathway", {ladder:2}],
-    ["Mag-enroll sa regular na 4-5 taong college", {college:2}]
-  ]}
-];
-
-const KEYS = ["A","B","C","D"];
-const ORDER = ["tesda","dts","ladder","college"];
-let current = 0;
-const answers = [];
-
-const el = id => document.getElementById(id);
-
-function renderQuestion(){
-  const item = QUESTIONS[current];
-  el("qlabel").textContent = "> TANONG " + (current+1);
-  el("qtext").textContent = item.q;
-  el("pcount").textContent = String(current+1).padStart(2,"0") + " / 0" + QUESTIONS.length;
-  el("pbar").style.width = ((current) / QUESTIONS.length * 100) + "%";
-  const opts = el("opts");
-  opts.innerHTML = "";
-  item.a.forEach((opt, i) => {
-    const b = document.createElement("button");
-    b.className = "opt";
-    b.innerHTML = '<span class="k">'+KEYS[i]+'</span><span>'+opt[0]+'</span>';
-    b.onclick = () => choose(i);
-    opts.appendChild(b);
-  });
-  el("backBtn").disabled = current === 0;
-}
-
-function choose(optIndex){
-  answers[current] = optIndex;
-  if(current < QUESTIONS.length - 1){
-    current++;
-    renderQuestion();
-  } else {
-    showResult();
-  }
-}
-
-el("backBtn").onclick = () => { if(current>0){ current--; renderQuestion(); } };
-
-function showResult(){
-  const tally = {}; ORDER.forEach(k => tally[k] = 0);
-  answers.forEach((optIndex, qi) => {
-    const scores = QUESTIONS[qi].a[optIndex][1];
-    for(const key in scores){ tally[key] += scores[key]; }
-  });
-  const ranked = ORDER.slice().sort((a,b) => tally[b]-tally[a]);
-  const win = ranked[0], second = ranked[1];
-  const C = COURSES[win];
-
-  el("pbar").style.width = "100%";
-  el("rName").textContent = C.name;
-  el("rRole").textContent = C.role;
-  el("rWhat").textContent = C.what;
-  el("rWhy").textContent = C.why;
-  el("rSteps").textContent = C.steps;
-
-  const careers = el("rCareers"); careers.innerHTML = "";
-  C.careers.forEach(c => { const s=document.createElement("span"); s.className="chip"; s.textContent=c; careers.appendChild(s); });
-
-  const links = el("rLinks"); links.innerHTML = "";
-  C.links.forEach(l => {
-    const li = document.createElement("li");
-    const a = document.createElement("a");
-    a.href = l.href; a.target = "_blank"; a.rel = "noopener noreferrer";
-    a.innerHTML = '<span class="arrow">&rarr;</span><span>'+l.label+'</span>';
-    li.appendChild(a);
-    links.appendChild(li);
-  });
-
-  if(tally[second] > 0 && (tally[win]-tally[second]) <= 2){
-    el("rRunner").innerHTML = "Malapit-lapit din sa'yo: <b>"+COURSES[second].name+"</b>. Pwede mong pag-isipan pareho.";
-  } else {
-    el("rRunner").textContent = "";
-  }
-
-  el("quiz").classList.add("hidden");
-  el("result").classList.remove("hidden");
-  window.scrollTo({top:0, behavior:"smooth"});
-}
-
-el("restart").onclick = () => {
-  current = 0; answers.length = 0;
-  el("result").classList.add("hidden");
-  el("quiz").classList.remove("hidden");
-  renderQuestion();
-  window.scrollTo({top:0, behavior:"smooth"});
-};
-
-renderQuestion();
+  questions: [
+    { q: ["What is your priority right now?", "Ano ang pinakamahalaga sa'yo ngayon?", "Ano ang priority mo ngayon?"], a: [
+      [["I need a job ASAP", "Kailangan ko na agad ng trabaho", "Kailangan ko ng trabaho ASAP"], {tesda:2}],
+      [["I want to earn while I study", "Gusto kong kumita habang nag-aaral", "Gusto kong may kita habang nag-aaral pa"], {dts:2}],
+      [["I want to start right away, but finish a degree someday too", "Gusto kong magsimula agad, pero tatapusin ko rin ang degree balang araw", "Gusto kong magsimula agad, pero tapusin din ang degree balang araw"], {ladder:2}],
+      [["I can wait and focus on studying first", "Kaya kong maghintay at mag-aral muna", "Kaya kong maghintay at mag-focus muna sa pag-aaral"], {college:2}]]},
+    { q: ["How tight is your budget right now?", "Gaano ka kagipit sa pera ngayon?", "Gaano ka-tight ang budget mo ngayon?"], a: [
+      [["Very tight. I need something fast and cheap", "Gipit na gipit. Kailangan ko ng mabilis at mura", "Sobrang gipit. Kailangan ko ng mabilis at mura"], {tesda:2}],
+      [["I need an allowance or income while studying", "Kailangan ko ng allowance o kita habang nag-aaral", "Kailangan ko ng allowance o kita habang nag-aaral"], {dts:2}],
+      [["I can invest time if it leads to a degree in the end", "Kaya kong maglaan ng panahon kung sa degree din ang tuloy", "Kaya kong mag-invest ng time kung may connect sa degree sa huli"], {ladder:2}],
+      [["I can afford the time, especially if it is free in a State U", "May panahon ako, lalo na kung libre sa State U", "May time ako, lalo na kung libre sa State U"], {college:2}]]},
+    { q: ["What kind of job do you want after?", "Anong klaseng trabaho ang gusto mo pagkatapos?", "Anong klaseng trabaho ang gusto mo after?"], a: [
+      [["A specialized technical or hardware role, even abroad right away", "Teknikal o hardware na trabaho, kahit sa ibang bansa agad", "Specialized technical o hardware role, kahit abroad agad"], {tesda:2}],
+      [["A hardware, electronics, or industrial role while I learn", "Trabaho sa hardware, electronics, o industriya habang natututo", "Hardware, electronics, o industrial role habang natututo"], {dts:2}],
+      [["Tech-voc first, but I also plan to get an IT degree later", "Tech-voc muna, pero balak ko ring kumuha ng IT degree sa huli", "Tech-voc muna, pero balak ko ring kumuha ng IT degree later"], {ladder:2}],
+      [["Corporate, software, or management track", "Trabaho sa opisina, software, o pamamahala", "Corporate, software, o management track"], {college:2}]]},
+    { q: ["Where do you see yourself in 10 years?", "Saan mo nakikita ang sarili mo pagkalipas ng 10 taon?", "Saan mo nakikita ang sarili mo after 10 years?"], a: [
+      [["A skilled tradesperson or technician who earned early", "Bihasang manggagawa o technician na maagang kumita", "Skilled worker o technician na maagang kumita"], {tesda:2}],
+      [["A solid technical career in a big company", "May matatag na teknikal na trabaho sa malaking kompanya", "Solid na technical career sa malaking company"], {dts:2}],
+      [["With a degree, and a career I started while studying", "May degree na, at may trabahong nasimulan habang nag-aaral", "May degree na, at may career na nasimulan habang nag-aaral"], {ladder:2}],
+      [["A Senior Manager or Director in a company", "Senior Manager o Director sa isang kompanya", "Senior Manager o Director sa isang company"], {college:2}]]},
+    { q: ["Are you ready to research which school or provider is right for you?", "Handa ka bang alamin kung aling paaralan o training provider ang tama para sa'yo?", "Ready ka bang mag-research kung aling school o provider ang tama para sa'yo?"], a: [
+      [["I do not want to wait, as long as I get a job soon", "Ayoko nang maghintay, basta may trabaho agad", "Ayoko nang maghintay, basta may trabaho agad"], {tesda:2}],
+      [["I am ready to find the right DTS provider for my field", "Handa akong maghanap ng tamang DTS provider para sa larangan ko", "Ready akong maghanap ng tamang DTS provider para sa field ko"], {dts:2}],
+      [["I am ready to find which school has a real accredited ladderized program", "Handa akong alamin kung aling paaralan ang may tunay na accredited na ladderized program", "Ready akong i-research kung aling school ang may totoong accredited ladderized program"], {ladder:2}],
+      [["I can follow the full timeline of a degree program", "Kaya kong tapusin ang buong haba ng isang degree program", "Kaya kong sundin ang buong timeline ng isang degree program"], {college:2}]]},
+    { q: ["Which is the most realistic for you right now?", "Alin dito ang pinakamakatotohanan para sa'yo ngayon?", "Alin dito ang pinaka-realistic para sa'yo ngayon?"], a: [
+      [["Get an NC certificate within a few months", "Kumuha ng NC sa loob ng ilang buwan", "Kumuha ng NC certificate sa loob ng ilang buwan"], {tesda:2}],
+      [["Apply to a DTS or dual training program", "Mag-apply sa isang DTS o dual training program", "Mag-apply sa isang DTS o dual training program"], {dts:2}],
+      [["Find a school with a real ladderized pathway", "Maghanap ng paaralang may tunay na ladderized pathway", "Maghanap ng school na may totoong ladderized pathway"], {ladder:2}],
+      [["Enroll in a regular 4 to 5 year college program", "Pumasok sa karaniwang 4 hanggang 5 taong kolehiyo", "Mag-enroll sa regular na 4 to 5 years na college"], {college:2}]]},
+  ],
+});
 </script>
 </body>
 </html>

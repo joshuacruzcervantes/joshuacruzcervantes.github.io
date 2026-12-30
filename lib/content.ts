@@ -64,7 +64,7 @@ export const content = {
     { label: "Student Labs", href: "/labs/" },
     { label: "Open Data", href: "/data/" },
     { label: "Work With Me", href: "/work-with-me/" },
-    { label: "Support", href: "/support/" },
+    { label: "Free Reviewers", href: "/quiz/#reviewers" },
     { label: "Privacy", href: "/privacy/" },
   ],
 
@@ -105,27 +105,28 @@ export const content = {
 
   /* ------------------------------------------------------------------ */
   /*  SOCIAL STATS  —  followers and total views per platform.           */
-  /*  Read 2026-12-18 from the Agent Office APIs (PKM growth log):       */
-  /*   TikTok: 10,780 followers; all 46 videos summed = 2,036,604.       */
-  /*   Facebook Page: 14,600 followers; 2,042,948 views (Page API).      */
-  /*   YouTube: 212 subscribers; channel total 17,557 views.             */
-  /*   Total views 4,097,109 = "4M+"; followers 25,592 = "25.5K".        */
+  /*  Read 2026-12-30:                                                   */
+  /*   TikTok: 12,449 followers (API); 56 posts on the profile summed    */
+  /*     = about 2,213,000 views.                                        */
+  /*   Facebook Page: 21,697 followers; 2,696,708 views (Page API).      */
+  /*   YouTube: 467 subscribers; channel total 29,824 views (API).       */
+  /*   Total views about 4,939,000 = "4.9M+"; followers 34,613 = "34.6K".*/
   /*  Update these numbers by hand now and then.                         */
   /* ------------------------------------------------------------------ */
   socialStats: {
-    asOf: "December 18, 2026",
-    totalViews: "4M+",
-    totalFollowers: "25.5K",
+    asOf: "December 30, 2026",
+    totalViews: "4.9M+",
+    totalFollowers: "34.6K",
     platforms: [
-      { name: "TikTok", icon: "tiktok", handle: "@sirvantes.tt", href: "https://www.tiktok.com/@sirvantes.tt", followers: "10.7K", followersLabel: "followers", views: "2.0M" },
-      { name: "Facebook", icon: "facebook", handle: "sirvantes.fb", href: "https://www.facebook.com/sirvantes.fb", followers: "14.6K", followersLabel: "followers", views: "2.0M" },
-      { name: "YouTube", icon: "youtube", handle: "@ytsirvantes", href: "https://www.youtube.com/@ytsirvantes", followers: "212", followersLabel: "subscribers", views: "17.5K" },
+      { name: "TikTok", icon: "tiktok", handle: "@sirvantes.tt", href: "https://www.tiktok.com/@sirvantes.tt", followers: "12.4K", followersLabel: "followers", views: "2.2M" },
+      { name: "Facebook", icon: "facebook", handle: "sirvantes.fb", href: "https://www.facebook.com/sirvantes.fb", followers: "21.6K", followersLabel: "followers", views: "2.6M" },
+      { name: "YouTube", icon: "youtube", handle: "@ytsirvantes", href: "https://www.youtube.com/@ytsirvantes", followers: "467", followersLabel: "subscribers", views: "29.8K" },
     ],
   },
 
   /* ------------------------------------------------------------------ */
   /*  YOUTUBE TOP  —  top 3 videos by views on @ytsirvantes.             */
-  /*  Views checked on 2026-11-30; update them by hand now and then.     */
+  /*  Views checked on 2026-12-30; update them by hand now and then.     */
   /*  Thumbnails load from YouTube (i.ytimg.com, allowed in the CSP).    */
   /* ------------------------------------------------------------------ */
   youtubeTop: {
@@ -134,9 +135,9 @@ export const content = {
     intro: "Real job ads, counted one by one, explained in plain Taglish.",
     channelUrl: "https://www.youtube.com/@ytsirvantes",
     videos: [
-      { id: "yYFJqLh5R8M", title: "Tech Jobs Tier List Philippines 2026: Which IT Job Pays ₱152K?", views: "11K views" },
-      { id: "34Xj8-84hEQ", title: "Is Web Development Dead in 2026? Web Developer Salary and Jobs Philippines (826 Ads)", views: "238 views" },
-      { id: "ZADePzlyDoc", title: "Is BSIT Worth It? I Checked 100 IT Job Ads in the Philippines (2026)", views: "219 views" },
+      { id: "ZADePzlyDoc", title: "I Checked 100 IT Job Ads: Is BSIT Worth It in the Philippines?", views: "17K views" },
+      { id: "yYFJqLh5R8M", title: "Tech Jobs Tier List Philippines 2026: Which IT Job Pays ₱152K?", views: "13K views" },
+      { id: "B01sC-ntj5E", title: "Build & Fix a Network with Packet Tracer (30+ Min Tagalog Course)", views: "803 views" },
     ],
   },
 
@@ -193,7 +194,7 @@ export const content = {
     viralClip: {
       cover: "/media/viral-frv01.jpg",
       title: "IT vs IS vs CS vs CpE: Ano ang pinagkaiba?",
-      views: "782.6K views",
+      views: "790.9K views",
       series: "Most-watched \u00b7 FRV series",
       blurb:
         "My most-watched video: a plain-Tagalog breakdown of the four IT-related degree programs, from the Sir Vantes Frequently Raised Questions series.",
@@ -227,14 +228,6 @@ export const content = {
   },
   labs: [
     {
-      title: "Network+ N10-009 Trainer",
-      topic: "CompTIA Network+",
-      blurb:
-        "An adaptive single-page trainer covering 45 high-miss concepts across 8 scaffolded modules (subnetting, routing, DNS, cloud, VLANs, wireless, and ops drills). Each item closes when you answer it correctly twice in a row.",
-      tags: ["Network+", "Subnetting", "Routing", "VLANs", "Cloud"],
-      href: "/netplus-trainer.html",
-    },
-    {
       title: "Security Teaching Toolkit",
       topic: "MSIT 643 · Security Mechanisms",
       blurb:
@@ -249,297 +242,140 @@ export const content = {
   /*  Each entry becomes a card. Add a quiz by dropping a self-contained */
   /*  HTML file in /public and appending here (same idea as labs).       */
   /* ------------------------------------------------------------------ */
+  /*  Every text here is [English, Tagalog, Taglish].                    */
   quizPage: {
-    kicker: "Not sure yet? Start here",
-    heading: "Find Your Path",
-    intro:
-      "Two quick quizzes to help you decide. No sign-up, instant result. One for students still choosing a college course, one for those already headed into IT.",
+    kicker: ["Not sure yet? Start here", "Hindi pa sigurado? Magsimula rito", "Hindi pa sure? Start here"],
+    heading: ["Find Your Path", "Hanapin ang Landas Mo", "Hanapin ang Path Mo"],
+    intro: [
+      "Three quick quizzes to help you decide. No sign-up, instant result. Two for students still choosing where to study, one for those already headed into IT.",
+      "Tatlong maikling pagsusulit para matulungan kang magpasya. Hindi kailangang magparehistro, at makikita agad ang resulta. Dalawa para sa namimili pa ng papasukan, isa para sa papunta na sa IT.",
+      "Tatlong quick quiz para matulungan kang mag-decide. Walang sign-up, instant ang result. Dalawa para sa namimili pa ng papasukan, isa para sa papunta na sa IT.",
+    ],
+    start: ["Start quiz", "Simulan", "Start quiz"],
+    note: [
+      "There are no right or wrong answers. These are only guides to give you a clear first step.",
+      "Walang tama o mali. Gabay lang ang mga ito para may malinaw kang unang hakbang.",
+      "Walang tama o mali. Guide lang ang mga ito para may malinaw kang first step.",
+    ],
+  },
+  /*  Free reviewers under the quiz cards (/quiz/#reviewers). PDFs are in  */
+  /*  /public/downloads, page previews in /public/reviewers. The IT quiz   */
+  /*  Networking result (public/it-path-quiz.html) links the same files.   */
+  quizReviewers: {
+    kicker: ["Free download", "Libreng download", "Free download"],
+    heading: ["Free networking reviewers", "Mga libreng reviewer sa networking", "Free networking reviewers"],
+    intro: [
+      "Short notes, office tickets, and paper labs. No sign-up. The PDFs are in English.",
+      "Maiikling paliwanag, mga problema sa opisina, at mga pagsasanay sa papel. Hindi kailangang magparehistro. Nasa Ingles ang mga PDF.",
+      "Short notes, office tickets, at paper labs. Walang sign-up. English ang mga PDF.",
+    ],
+    button: ["Download PDF", "I-download ang PDF", "I-download ang PDF"],
+    items: [
+      {
+        name: "The Office Network Reviewer: Basics",
+        badge: ["Start here", "Magsimula rito", "Start here"],
+        audience: ["Taking a networking subject?", "May subject ka sa networking?", "May networking subject ka?"],
+        blurb: [
+          "For college students and anyone new to networking. No experience needed.",
+          "Para sa mga nasa kolehiyo at sa mga bago sa networking. Hindi kailangan ng karanasan.",
+          "Para sa college students at sa mga bago sa networking. No experience needed.",
+        ],
+        facts: [
+          ["42 pages", "42 pahina", "42 pages"],
+          ["10 topics", "10 paksa", "10 topics"],
+          ["5 paper labs", "5 pagsasanay sa papel", "5 paper labs"],
+        ],
+        size: "1.3 MB",
+        note: null,
+        cover: "/reviewers/reviewer-basics.png",
+        file: "/downloads/Office-Network-Reviewer-Basics.pdf",
+      },
+      {
+        name: "The Office Network Reviewer",
+        badge: null,
+        audience: ["Starting your CompTIA Network+ review?", "Magsisimula ka nang mag-review para sa CompTIA Network+?", "Magre-review ka na for CompTIA Network+?"],
+        blurb: [
+          "All 5 exam domains (N10-009), from zero. New to networking? Read Basics first.",
+          "Lahat ng 5 bahagi ng exam (N10-009), mula sa simula. Bago sa networking? Basahin muna ang Basics.",
+          "Lahat ng 5 exam domains (N10-009), from zero. Bago sa networking? Basahin muna yung Basics.",
+        ],
+        facts: [
+          ["62 pages", "62 pahina", "62 pages"],
+          ["25 topics", "25 paksa", "25 topics"],
+          ["5 paper labs", "5 pagsasanay sa papel", "5 paper labs"],
+        ],
+        size: "2.3 MB",
+        note: "Not affiliated with or endorsed by CompTIA.",
+        cover: "/reviewers/reviewer-full.png",
+        file: "/downloads/Office-Network-Reviewer-Full.pdf",
+      },
+    ],
+  },
+  quizFollow: {
+    heading: ["Follow Sir Vantes", "Sundan si Sir Vantes", "I-follow si Sir Vantes"],
+    text: [
+      "Free IT lessons and real job numbers in Taglish.",
+      "Libreng aralin sa IT at totoong numero tungkol sa trabaho.",
+      "Free IT lessons at totoong job numbers, in Taglish.",
+    ],
+    links: [
+      { label: "Facebook", icon: "facebook", href: "https://www.facebook.com/sirvantes.fb" },
+      { label: "TikTok", icon: "tiktok", href: "https://www.tiktok.com/@sirvantes.tt" },
+      { label: "YouTube", icon: "youtube", href: "https://www.youtube.com/@ytsirvantes?sub_confirmation=1" },
+      { label: "Instagram", icon: "instagram", href: "https://www.instagram.com/sirvantes.ig" },
+    ],
   },
   quizzes: [
     {
-      title: "Alin sa 4 na landas ang bagay sa'yo?",
-      audience: "For anyone choosing between TESDA, DTS, Ladderized, or College",
-      blurb:
-        "TESDA NC, Dual Training System, Ladderized Program, o College Diploma: magkaiba ang tulin, gastos, at destinasyon. Sagutin ang 6 na tanong at makakuha ng suhestiyon, kasama ang mga opisyal na link kung saan mag-che-check.",
-      tags: ["4 pathways", "TESDA · DTS · Ladderized · College", "6 tanong"],
+      title: ["Which of the 4 paths fits you?", "Alin sa 4 na landas ang bagay sa'yo?", "Alin sa 4 na path ang bagay sa'yo?"],
+      audience: [
+        "For anyone choosing between TESDA, DTS, Ladderized, or College",
+        "Para sa namimili sa TESDA, DTS, Ladderized, o Kolehiyo",
+        "Para sa namimili sa TESDA, DTS, Ladderized, o College",
+      ],
+      blurb: [
+        "TESDA NC, Dual Training System, Ladderized Program, or College Diploma: each has a different speed, cost, and destination. Answer 6 questions and get a suggestion, with the official links where you can check.",
+        "TESDA NC, Dual Training System, Ladderized Program, o diploma sa kolehiyo: magkakaiba ang bilis, gastos, at patutunguhan. Sagutin ang 6 na tanong para sa mungkahi, kasama ang mga opisyal na link na puwede mong tingnan.",
+        "TESDA NC, Dual Training System, Ladderized Program, o College Diploma: iba-iba ang bilis, gastos, at destination. Sagutin ang 6 questions at makakuha ng suggestion, kasama ang official links kung saan ka pwedeng mag-check.",
+      ],
+      tags: [
+        ["4 pathways", "4 na landas", "4 na path"],
+        ["TESDA · DTS · Ladderized · College", "TESDA · DTS · Ladderized · Kolehiyo", "TESDA · DTS · Ladderized · College"],
+        ["6 questions", "6 na tanong", "6 questions"],
+      ],
       href: "/pathways-quiz.html",
     },
     {
-      title: "Anong kurso ang para sa'yo?",
-      audience: "For incoming college students",
-      blurb:
-        "Hindi pa sigurado kung anong course kukunin? Sagutin ang 8 tanong at bibigyan ka namin ng suhestiyon: BSIT, BSCS, BSIS, BSCpE, Data Science, at iba pa. Walang tama o mali.",
-      tags: ["Course finder", "Senior high → college", "8 tanong"],
+      title: ["Which course is for you?", "Anong kurso ang para sa'yo?", "Anong course ang para sa'yo?"],
+      audience: ["For incoming college students", "Para sa mga papasok ng kolehiyo", "Para sa incoming college students"],
+      blurb: [
+        "Not sure which course to take? Answer 8 questions and get a suggestion: BSIT, BSCS, BSIS, BSCpE, Data Science, and more. There are no right or wrong answers.",
+        "Hindi pa sigurado kung anong kurso ang kukunin? Sagutin ang 8 tanong at bibigyan ka namin ng mungkahi: BSIT, BSCS, BSIS, BSCpE, Data Science, at iba pa. Walang tama o mali.",
+        "Hindi pa sure kung anong course ang kukunin? Sagutin ang 8 questions at bibigyan ka namin ng suggestion: BSIT, BSCS, BSIS, BSCpE, Data Science, at iba pa. Walang tama o mali.",
+      ],
+      tags: [
+        ["Course finder", "Paghahanap ng kurso", "Course finder"],
+        ["Senior high → college", "Senior high → kolehiyo", "Senior high → college"],
+        ["8 questions", "8 tanong", "8 questions"],
+      ],
       href: "/course-quiz.html",
     },
     {
-      title: "Anong IT path ang bagay sa'yo?",
-      audience: "For future IT pros",
-      blurb:
-        "Papasok ka na ba sa IT o nag-aaral na? Alamin kung aling sangay ang bagay sa'yo: Support, Networking, Security, Data, o Web/Dev, kasama ang totoong sahod sa PH.",
-      tags: ["IT specialization", "Career path", "6 tanong"],
+      title: ["Which IT path fits you?", "Anong sangay ng IT ang bagay sa'yo?", "Anong IT path ang bagay sa'yo?"],
+      audience: ["For future IT pros", "Para sa mga gustong magtrabaho sa IT", "Para sa future IT pros"],
+      blurb: [
+        "Going into IT or already studying it? Find out which branch fits you: Support, Networking, Security, Data, or Web/Dev, with real salaries in the Philippines.",
+        "Papasok ka ba sa IT o nag-aaral na nito? Alamin kung aling sangay ang bagay sa'yo: Support, Networking, Security, Data, o Web/Dev, kasama ang totoong sahod sa Pilipinas.",
+        "Papasok ka na ba sa IT o nag-aaral na? Alamin kung aling branch ang bagay sa'yo: Support, Networking, Security, Data, o Web/Dev, kasama ang totoong sahod sa PH.",
+      ],
+      tags: [
+        ["IT specialization", "Mga sangay ng IT", "IT specialization"],
+        ["Career path", "Landas sa trabaho", "Career path"],
+        ["6 questions", "6 na tanong", "6 questions"],
+      ],
       href: "/it-path-quiz.html",
     },
   ],
-
-  /* ------------------------------------------------------------------ */
-  /*  GUIDE  —  the BSIT Survival Guide page at /guide                   */
-  /*                                                                    */
-  /*  Everything is free now. The PDFs live in /public/downloads/ and   */
-  /*  are meant to be public. Everything below is editable text.        */
-  /* ------------------------------------------------------------------ */
-  guidePage: {
-    kicker: "Digital guide for BSIT students",
-    heading: "The Incoming BSIT Survival Guide",
-    subheading:
-      "Everything I wish someone told me before first year, from a 6-year IT pro turned instructor. Written in plain Taglish so it actually makes sense.",
-    // Shown as a badge near the top and again in the payment card.
-    price: "Free",
-    priceNote: "Free · Just follow Sir Vantes · PDF",
-    file: "/downloads/BSIT-Survival-Guide.pdf",
-    format: "PDF · viewable on phone or laptop · yours to keep",
-
-    // "What's inside" — each string becomes a checkmarked line.
-    contentsHeading: "What's inside",
-    contents: [
-      "What BSIT really is, and how it differs from CS and IS",
-      "The subjects you'll face year by year, and which ones actually matter",
-      "Gear you need vs. what you can skip on a student budget",
-      "Free tools & accounts to set up before day one",
-      "How to study tech the right way: labs over lectures",
-      "Flowcharts & logic: how to think through a problem before you code",
-      "Your first code, explained simply: variables, if/else, and loops",
-      "Certs worth chasing while still in school (A+, Network+, cloud)",
-      "Building a portfolio from year 1: GitHub, home labs, projects",
-      "Common first-year mistakes and how to dodge them",
-      "IT career paths after BSIT, with real Philippine salary ranges",
-      "My go-to free resources: channels, courses, and communities",
-      "Bonus: a Quick-Start Checklist to set up before day one",
-      "Bonus: a plain-Taglish glossary of common IT terms",
-    ],
-
-    // ---- Sneak peek (blurred preview images) -------------------------
-    // These images live in /public/guide/ and are safe to be public —
-    // the teaser page is blurred so the full text can't be read for free.
-    previewHeading: "Silipin muna",
-    previewNote:
-      "Ito ang cover at unang chapter ng guide. Ang buong 21 na pahina, makukuha mo pagkatapos mong mabili.",
-    coverImage: "/guide/guide-cover.png",
-    peekImage: "/guide/guide-peek.png",
-    peekBadge: "Free · 21 pages · just follow me",
-
-    // "Who it's for" — each string becomes a bullet.
-    audienceHeading: "Who it's for",
-    audience: [
-      "Incoming first-year BSIT students",
-      "Senior-high grads still deciding on an IT course",
-      "Parents or guardians helping a student get ready",
-    ],
-  },
-
-  /* ------------------------------------------------------------------ */
-  /*  PAYMENT  —  the shared "follow me" card (everything is free)       */
-  /*                                                                    */
-  /*  Used by both the /support page and each product page. Edit here   */
-  /*  ONCE and it updates everywhere.                                   */
-  /* ------------------------------------------------------------------ */
-  payment: {
-    heading: "It's all free. Just follow me.",
-    intro:
-      "I don't sell anything here. Take whatever helps, free. The only thing I ask is a follow, so these reach more students.",
-    messengerLabel: "Message me for your copy",
-    messengerHref: "https://www.facebook.com/sirvantes.fb",
-    emailLabel: "Or email me",
-    email: "joshuacruzcervantes@gmail.com",
-    note: "Everything here is free. If it helped, a follow and a share is the best thank-you.",
-  },
-
-  /* ------------------------------------------------------------------ */
-  /*  SUPPORT  —  the storefront at /support (all free products here)    */
-  /*                                                                    */
-  /*  Add a product by appending to `products`. status: "available"     */
-  /*  makes the button link to `href`; "coming-soon" shows a disabled   */
-  /*  badge instead. Leave `image` as "" to show a colored placeholder. */
-  /* ------------------------------------------------------------------ */
-  support: {
-    navLabel: "Support",
-    kicker: "Everything here is free",
-    heading: "Support",
-    intro:
-      "I don't sell anything here. Every guide and reviewer is free. The only thing I ask is that you follow Sir Vantes, so these reach more students. Grab whatever helps.",
-
-    // ---- Coming-soon interest capture --------------------------------
-    // Each "Coming soon" product shows a button that lets people tell you
-    // they want it — so you know what to build next.
-    //
-    // Paste a form link in `interestUrl` (Google Forms recommended: free,
-    // and responses collect in a Google Sheet you can sort by product).
-    // Put the token PRODUCT anywhere in the link and it's replaced with the
-    // product name, so you can pre-fill "which product" automatically.
-    //
-    // Leave interestUrl as "" and the button falls back to a pre-filled
-    // email to you — so it works even before you make the form.
-    interestUrl:
-      "https://docs.google.com/forms/d/e/1FAIpQLScPQ0WkE2NuTvBATLdnt0NvqnwuDoOIK7fjY-zOBDIGPplw-g/viewform",
-    interestLabel: "Notify me",
-
-    // ---- Free downloads (lead magnets) -------------------------------
-    // Genuinely useful free PDFs.
-    // These files ARE meant to be public — they live in /public/free/.
-    freebiesHeading: "Start free",
-    freebiesNote:
-      "Free downloads, no sign-up. Genuinely useful on their own.",
-    freebies: [
-      {
-        title: "Subnetting Made Simple",
-        kind: "Free · Networking",
-        blurb:
-          "The block-size method that finally makes subnetting click, with worked examples and quick practice. The topic everyone fears, simplified.",
-        file: "/free/Subnetting-Made-Simple-Free.pdf",
-        leadsTo: "Cheat-Sheet & Practice packs",
-      },
-      {
-        title: "Before You Start BSIT",
-        kind: "Free · For students",
-        blurb:
-          "7 things to set up this summer so you walk into first year already ahead: accounts, tools, and how to study tech.",
-        file: "/free/BSIT-Summer-Head-Start-Free.pdf",
-        leadsTo: "BSIT Survival Guide",
-      },
-      {
-        title: "5 IT Resume Mistakes",
-        kind: "Free · Careers",
-        blurb:
-          "The mistakes that get fresh-grad resumes ignored in seconds, and the simple fix for each, from the hiring side.",
-        file: "/free/5-IT-Resume-Mistakes-Free.pdf",
-        leadsTo: "Resume + LinkedIn Guide",
-      },
-      {
-        title: "BSIT Survival Guide: Free Trial",
-        kind: "Free · For students",
-        blurb:
-          "The first half of the guide, free: Chapters 1 to 6 plus the intro and full contents. The full guide is free too, with the remaining 6 chapters (coding, certs, portfolio, career paths + PH salaries).",
-        file: "/free/The-Incoming-BSIT-Survival-Guide-Free-Trial.pdf",
-        leadsTo: "BSIT Survival Guide",
-      },
-    ],
-
-    products: [
-      {
-        title: "The Incoming BSIT Survival Guide",
-        kind: "PDF Guide",
-        price: "Free",
-        priceNote: "Just follow me",
-        blurb:
-          "21-page Taglish guide para sa mga papasok na BSIT: subjects year-by-year, gear, certs, portfolio, career paths na may totoong sahod sa PH, plus quick-start checklist at IT glossary.",
-        tags: ["PDF", "21 pages", "Taglish"],
-        slug: "guide",
-        file: "/downloads/BSIT-Survival-Guide.pdf",
-        image: "/guide/guide-cover.png",
-        href: "/guide/",
-        cta: "Download free",
-        status: "available",
-      },
-      {
-        title: "Cert Cheat-Sheet & Reviewer Pack",
-        kind: "Reviewer Pack",
-        price: "Free",
-        priceNote: "Just follow me",
-        blurb:
-          "Quick-reference reviewers for your cert exams: subnetting, ports & protocols, and flashcards. Printable and phone-friendly.",
-        tags: ["Reviewer", "Cheat sheet", "Certs"],
-        slug: "cheat-sheet",
-        file: "/downloads/Cert-Cheat-Sheet-Reviewer-Pack.pdf",
-        image: "/support/cheat-sheet-cover.png",
-        href: "/support/cheat-sheet/",
-        cta: "Download free",
-        status: "available",
-      },
-      {
-        title: "Resume + LinkedIn Guide for IT Fresh Grads",
-        kind: "PDF Guide",
-        price: "Free",
-        priceNote: "Just follow me",
-        blurb:
-          "How to build an IT resume and LinkedIn profile that actually gets callbacks, with templates and real examples.",
-        tags: ["Resume", "LinkedIn", "Fresh grad"],
-        slug: "resume-linkedin",
-        file: "/downloads/Resume-LinkedIn-Guide.pdf",
-        image: "/support/resume-linkedin-cover.png",
-        href: "/support/resume-linkedin/",
-        cta: "Download free",
-        status: "available",
-      },
-      {
-        title: "IT Cert Practice Exam Pack",
-        kind: "Practice Exams",
-        price: "Free",
-        priceNote: "Just follow me",
-        blurb:
-          "50 practice questions with clear explanations to get you exam-ready for CompTIA A+ and Network+.",
-        tags: ["Practice", "A+", "Network+"],
-        slug: "practice-exams",
-        file: "/downloads/IT-Cert-Practice-Exam-Pack.pdf",
-        image: "/support/practice-exams-cover.png",
-        href: "/support/practice-exams/",
-        cta: "Download free",
-        status: "available",
-      },
-    ],
-  },
-
-  /* ------------------------------------------------------------------ */
-  /*  PRODUCT DETAILS  —  extra copy for each product's own page         */
-  /*  (/support/<slug>). Keyed by the product `slug`. Cover/peek images  */
-  /*  are derived from the slug: /support/<slug>-cover.png & -peek.png.  */
-  /* ------------------------------------------------------------------ */
-  productDetails: {
-    "cheat-sheet": {
-      subheading:
-        "The tables and facts you keep forgetting: subnetting, ports, OSI, commands, and flashcards. Made to review fast, print, or keep on your phone.",
-      format: "PDF · quick-reference · printable & phone-friendly",
-      contentsHeading: "What's inside",
-      contents: [
-        "Subnetting cheat sheet: mask chart, CIDR → hosts, the magic numbers",
-        "Ports & protocols table (the one everyone gets asked)",
-        "OSI model with an easy mnemonic",
-        "Private & special IP ranges (incl. APIPA & loopback)",
-        "Essential Windows/Linux troubleshooting commands",
-        "Rapid-fire flashcards to test yourself",
-      ],
-      peekBadge: "Free · full pack · just follow me",
-    },
-    "resume-linkedin": {
-      subheading:
-        "How to build an IT resume and LinkedIn profile that actually get interviews, even with no work experience yet. Templates and real before/after examples included.",
-      format: "PDF · guide + fill-in template · examples",
-      contentsHeading: "What's inside",
-      contents: [
-        "The resume structure that gets callbacks (with no experience)",
-        "Bullet formulas: weak vs. strong, with real examples",
-        "How to pass the ATS (resume-scanning software)",
-        "A copy-paste fill-in resume template",
-        "LinkedIn profile optimization (headline, about, skills)",
-        "A pre-apply checklist to run every time",
-      ],
-      peekBadge: "Free · full guide · just follow me",
-    },
-    "practice-exams": {
-      subheading:
-        "50 original practice questions with clear explanations across 8 domains. Get exam-ready for CompTIA A+ and Network+ by learning the 'why,' not just the answer.",
-      format: "PDF · 50 questions · answers + explanations",
-      contentsHeading: "What's covered",
-      contents: [
-        "Networking fundamentals & the OSI model",
-        "IP addressing & subnetting (IPv4 + IPv6)",
-        "Ports & protocols",
-        "Routing, switching & VLANs",
-        "Wireless & security basics",
-        "Troubleshooting, tools, hardware & cloud",
-      ],
-      peekBadge: "Free · all 50 questions · just follow me",
-    },
-  },
 
   /* ------------------------------------------------------------------ */
   /*  1. HERO                                                            */
@@ -554,7 +390,7 @@ export const content = {
     headlineAccent: "field",
     // Proof numbers shown above the headline.
     stats: [
-      { value: "4M+", label: "social media views on my IT advice and lessons" },
+      { value: "4.9M+", label: "social media views on my IT advice and lessons" },
       { value: "6 yrs", label: "enterprise IT experience" },
       { value: "NET25", label: "national TV resource person" },
     ],
@@ -571,11 +407,11 @@ export const content = {
       video: {
         label: "Popular video",
         title: "What is BSIT?",
-        meta: "122K views on Facebook",
+        meta: "127K views on Facebook",
         href: "/blog/what-is-bsit-philippines-2026/",
         image: "https://i.ytimg.com/vi/53fpopulFgM/mqdefault.jpg", // always the live YouTube thumbnail
       },
-      numbers: { label: "My channels", value: "4M+", sub: "views · 25.5K followers", href: "/#channels" },
+      numbers: { label: "My channels", value: "4.9M+", sub: "views · 34.6K followers", href: "/#channels" },
       achievement: { label: "As seen on", value: "NET25", sub: "national TV guest on AI", href: "/#featured" },
     },
     // Call-to-action buttons.
@@ -620,12 +456,12 @@ export const content = {
       {
         name: "certs.md",
         body:
-          "# Certifications\n- CompTIA A+ (2025)\n- CompTIA Network+ (in progress)\n- Google Cybersecurity Professional\n- Microsoft Azure Fundamentals (AZ-900)\n- Oracle Cloud Infrastructure Foundations\n- Master in Information Technology, PUP Open University (in progress)\n- BS Information Technology, Bulacan State University, Bustos (2019)",
+          "# Certifications\n- CompTIA A+ (2025)\n- CompTIA Network+ (2026)\n- Google Cybersecurity Professional\n- Microsoft Azure Fundamentals (AZ-900)\n- Oracle Cloud Infrastructure Foundations\n- Master in Information Technology, PUP Open University (in progress)\n- BS Information Technology, Bulacan State University, Bustos (2019)",
       },
       {
         name: "contact.txt",
         body:
-          "email:    joshuacruzcervantes@gmail.com\nbusiness: yt.sirvantes@gmail.com\nyoutube:  youtube.com/@ytsirvantes\ntiktok:   tiktok.com/@sirvantes.tt\nlinkedin: linkedin.com/in/joshuacruzcervantes",
+          "email:    yt.sirvantes@gmail.com\nyoutube:  youtube.com/@ytsirvantes\ntiktok:   tiktok.com/@sirvantes.tt\nlinkedin: linkedin.com/in/joshuacruzcervantes",
       },
     ],
     // A "directory" listed by `ls` — typing `cat projects/` hints to scroll.
@@ -826,24 +662,16 @@ export const content = {
     heading: "Tools I build for my students.",
     kicker: "Projects & Labs",
     intro:
-      "Browser labs and classroom systems. No sign-in, no installs, all free.",
+      "A browser lab and classroom systems. No sign-in, no installs, all free.",
     stats: [
-      { value: "2", label: "interactive browser labs" },
+      { value: "1", label: "interactive browser lab" },
       { value: "3", label: "career path quizzes" },
-      { value: "45", label: "Network+ concepts drilled" },
+      { value: "2", label: "free networking reviewers" },
       { value: "₱0", label: "cost to students" },
     ],
     // Put images at /public/projects/<file> (see README). Set link to "" to
     // hide the link button on a card.
     items: [
-      {
-        title: "Network+ N10-009 Trainer",
-        description:
-          "An adaptive, single-page study tool covering 45 high-miss Network+ concepts across 8 scaffolded modules. Runs in the browser with no sign-in; progress saves locally. Live in the Labs playground.",
-        tags: ["Network+", "Subnetting", "Routing", "JavaScript"],
-        image: "/projects/placeholder-1.svg",
-        link: "/netplus-trainer.html",
-      },
       {
         title: "Security Teaching Toolkit",
         description:
@@ -942,15 +770,14 @@ export const content = {
     kicker: "Credentials",
     intro: "",
     stats: [
-      { value: "4", label: "industry certifications" },
-      { value: "+1", label: "Network+ in progress" },
+      { value: "5", label: "industry certifications" },
       { value: "BSIT", label: "Bulacan State University" },
       { value: "MSIT", label: "PUP, in progress" },
     ],
     // status: "done" shows a checkmark, "progress" shows an in-progress badge.
     items: [
       { name: "CompTIA A+", issuer: "CompTIA", year: "2025", status: "done" },
-      { name: "CompTIA Network+", issuer: "CompTIA", year: "", status: "progress" },
+      { name: "CompTIA Network+", issuer: "CompTIA", year: "2026", status: "done" },
       { name: "Google Cybersecurity Professional", issuer: "Google", year: "", status: "done" },
       { name: "Microsoft Azure Fundamentals (AZ-900)", issuer: "Microsoft", year: "", status: "done" },
       { name: "Oracle Cloud Infrastructure Foundations", issuer: "Oracle", year: "", status: "done" },
@@ -960,17 +787,35 @@ export const content = {
   },
 
   /* ------------------------------------------------------------------ */
+  /*  COMPTIA CERTS  -  3D "character select" cards (CertModels.tsx).    */
+  /* ------------------------------------------------------------------ */
+  comptia: {
+    heading: "CompTIA certs",
+    kicker: "Certifications",
+    intro: "Two earned, one in progress. Drag a model to spin it.",
+    // status: "earned" moves and has color, "studying" is grey, chained and still.
+    // badgeUrl: paste the public Credly badge link and the card becomes clickable.
+    // While it is empty, badgeNote shows instead (leave both empty for nothing).
+    badgeLabel: "View badge on Credly",
+    items: [
+      { model: "aplus", short: "A+", name: "CompTIA A+", status: "earned", badge: "Earned 2025", detail: "Hardware, operating systems, and support", badgeUrl: "https://www.credly.com/badges/6bbf53be-2e06-40a8-95d0-646c587ad7f8", badgeNote: "", alt: "3D clear glass hexagon award with A+ in red letters, beside a small PC cabled to a printer" },
+      { model: "netplus", short: "Net+", name: "CompTIA Network+", status: "earned", badge: "Earned 2026", detail: "Networking, N10-009", badgeUrl: "", badgeNote: "Credly badge on the way", alt: "3D clear glass round award with Net+ in red letters, behind a patch panel and network switch joined by patch cords" },
+      { model: "secplus", short: "Sec+", name: "CompTIA Security+", status: "studying", badge: "Studying now", detail: "In progress, preparing for the exam", badgeUrl: "", badgeNote: "", alt: "Grey 3D shield award labeled Sec+, chained and padlocked, with a key and a small firewall" },
+    ],
+  },
+
+  /* ------------------------------------------------------------------ */
   /*  7. CONTACT                                                         */
   /* ------------------------------------------------------------------ */
   contact: {
     heading: "Get in Touch",
     intro:
-      "Teaching roles: use my personal email. Projects, partnerships, and student questions: use my business email.",
-    email: "joshuacruzcervantes@gmail.com",
-    // Shown under each other in Contact, each with its label.
+      "Teaching roles, projects, partnerships, and student questions: send me an email.",
+    // Only the business email is public (Josh, 2026-12-30).
+    email: "yt.sirvantes@gmail.com",
+    // Shown in Contact, each with its label.
     emails: [
-      { label: "Personal email", address: "joshuacruzcervantes@gmail.com" },
-      { label: "Business email", address: "yt.sirvantes@gmail.com" },
+      { label: "Email", address: "yt.sirvantes@gmail.com" },
     ],
     // For brand deals, sponsorships, and automation projects.
     businessEmail: "yt.sirvantes@gmail.com",
@@ -978,7 +823,7 @@ export const content = {
     emailSubject: "Hello Joshua: Teaching / IT Opportunity",
     // One button per audience; each pre-fills its own subject line.
     subjects: [
-      { label: "Teaching role", subject: "Teaching Opportunity: Joshua Cervantes", to: "personal" },
+      { label: "Teaching role", subject: "Teaching Opportunity: Joshua Cervantes", to: "business" },
       { label: "Automation project", subject: "Automation Project Inquiry", to: "business" },
       { label: "Brand or partnership", subject: "Partnership Inquiry: Sir Vantes", to: "business" },
       { label: "Student question", subject: "Question from a Student", to: "business" },
@@ -1047,7 +892,7 @@ export const content = {
     ],
 
     certifications: [
-      "CompTIA Network+ (N10-009), in preparation, target 2026",
+      "CompTIA Network+ (N10-009) (2026)",
       "CompTIA A+ (2025)",
       "Microsoft Certified: Azure Fundamentals (AZ-900) (2024)",
       "Google Cybersecurity Professional Certificate (2023)",
@@ -1118,7 +963,7 @@ export const content = {
     materials: [
       "CHED-aligned syllabi, semester programs, and laboratory manuals for every subject I teach",
       "Six student self-study packs with answer keys (330 marks), each producible on paper with no lab and no internet",
-      "Network+ N10-009 browser trainer and a Security Teaching Toolkit, both used in class and public on the Labs page",
+      "Network+ N10-009 browser trainer and a Security Teaching Toolkit, both used in class; the toolkit is public on the Labs page",
       "A full-stack classroom reference build (HTML, CSS, JavaScript, PHP, MySQL) with a defect-hunting lab for Advanced OOP",
       "A reusable attendance and grading system used across two colleges, built to produce accreditation evidence as a byproduct",
       "Complete Google Classroom course deployments, including graded assessments, automated with Google Apps Script",
@@ -1134,10 +979,10 @@ export const content = {
       },
       {
         title: "Sir Vantes, Tagalog-language IT education channel",
-        org: "YouTube and TikTok",
+        org: "Facebook, TikTok, and YouTube",
         period: "2026 to present",
         detail:
-          "Free instructional content in Tagalog on IT certification and careers, reaching roughly 900,000 views and over 8,000 followers. I also maintain this site, which hosts a free CompTIA Network+ practice trainer for self-study learners.",
+          "Free instructional content in Tagalog on IT certification and careers, reaching more than 4.9 million views and 34,000 followers as of December 2026. I also maintain this site, which hosts two free networking reviewers for self-study learners.",
       },
     ],
     publications: [

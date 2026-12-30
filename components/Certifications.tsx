@@ -26,7 +26,7 @@ export default function Certifications() {
       />
       <div className="mt-10 grid items-start gap-10 lg:grid-cols-3">
         <Reveal>
-          <DashCard title="Industry certifications" note="Network+ (N10-009) in progress. MSIT at PUP in progress.">
+          <DashCard title="Industry certifications" note="MSIT at PUP in progress.">
             <Gauge
               value={certsDone}
               max={certs.length}

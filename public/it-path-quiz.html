@@ -3,393 +3,173 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anong IT Path ang Bagay Sa'yo? — Sir Vantes</title>
-<meta name="description" content="Sagutin ang 6 na tanong at alamin kung anong sangay ng IT ang bagay sa'yo — Support, Networking, Security, Data, o Web/Dev. Kasama ang totoong sahod sa Pilipinas.">
-<meta name="og:title" content="Anong IT Path ang Bagay Sa'yo? — Sir Vantes">
-<meta name="og:description" content="6 na tanong. Instant result. Alamin kung saan ka bagay sa IT.">
-<meta name="og:type" content="website">
-<style>
-  /* ============================================================
-     Design tokens mirrored from the main site (Tailwind config +
-     globals.css): light-first, blue brand accent, slate palette,
-     rounded-2xl white cards. Dark mode follows the OS setting.
-     ============================================================ */
-  :root{
-    /* brand (from tailwind.config.ts) */
-    --brand-50:#eef6ff; --brand-100:#d9ebff; --brand-400:#59a5ff;
-    --brand-500:#3182f6; --brand-600:#1f66e0; --brand-700:#1a52b8;
-    /* slate */
-    --white:#ffffff;
-    --slate-50:#f8fafc; --slate-100:#f1f5f9; --slate-200:#e2e8f0;
-    --slate-300:#cbd5e1; --slate-400:#94a3b8; --slate-500:#64748b;
-    --slate-600:#475569; --slate-700:#334155; --slate-800:#1e293b;
-    --slate-900:#0f172a; --slate-950:#020617;
-
-    /* semantic — light mode defaults */
-    --bg:var(--slate-50);
-    --panel:var(--white);
-    --panel2:var(--slate-50);
-    --border:var(--slate-200);
-    --heading:var(--slate-900);
-    --text:var(--slate-700);
-    --mute:var(--slate-500);
-    --accent:var(--brand-600);
-    --accent-strong:var(--brand-500);
-    --on-accent:#ffffff;
-    --shadow:0 1px 2px 0 rgba(15,23,42,.06), 0 1px 3px 0 rgba(15,23,42,.08);
-    --shadow-hover:0 8px 24px -6px rgba(15,23,42,.15);
-    --warn:#c2410c;
-
-    --mono:var(--font-mono,ui-monospace),"SFMono-Regular",Menlo,Consolas,monospace;
-    --sans:var(--font-sans,-apple-system),"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:var(--slate-950);
-      --panel:var(--slate-900);
-      --panel2:#0f1a2e;
-      --border:var(--slate-800);
-      --heading:#ffffff;
-      --text:var(--slate-200);
-      --mute:var(--slate-400);
-      --accent:var(--brand-400);
-      --accent-strong:var(--brand-500);
-      --shadow:0 1px 2px 0 rgba(0,0,0,.4);
-      --shadow-hover:0 8px 24px -6px rgba(0,0,0,.6);
-      --warn:#fb923c;
-    }
-  }
-
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  html,body{background:var(--bg);color:var(--text);
-    font-family:var(--sans);-webkit-font-smoothing:antialiased}
-  body{min-height:100vh;display:flex;justify-content:center;padding:32px 16px 72px}
-  .wrap{width:100%;max-width:680px}
-
-  /* terminal-style kicker line, matching the site's terminal accent */
-  .term-line{font-family:var(--mono);color:var(--mute);font-size:13px;margin-bottom:24px}
-  .term-line .g{color:var(--accent);font-weight:600}
-
-  .kicker{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.06em;
-    text-transform:uppercase;color:var(--accent);margin-bottom:10px}
-
-  h1{font-size:clamp(30px,6vw,44px);font-weight:700;line-height:1.1;
-    letter-spacing:-.02em;color:var(--heading);margin-bottom:12px}
-  h1 .g{color:var(--accent)}
-  .sub{color:var(--mute);font-size:clamp(15px,3.5vw,18px);line-height:1.6;margin-bottom:28px}
-
-  .card{background:var(--panel);border:1px solid var(--border);
-    border-radius:16px;padding:28px 24px;box-shadow:var(--shadow)}
-
-  /* progress */
-  .progress{display:flex;align-items:center;gap:12px;margin-bottom:22px;
-    font-family:var(--mono);font-size:12.5px;color:var(--mute)}
-  .bar{flex:1;height:6px;background:var(--slate-200);border-radius:99px;overflow:hidden}
-  @media (prefers-color-scheme: dark){.bar{background:var(--slate-800)}}
-  .bar > i{display:block;height:100%;width:0;background:var(--accent-strong);
-    border-radius:99px;transition:width .35s ease}
-
-  .qlabel{font-family:var(--mono);color:var(--accent);font-size:12.5px;
-    font-weight:600;margin-bottom:12px;text-transform:uppercase;letter-spacing:.04em}
-  .qtext{font-size:clamp(19px,4.5vw,24px);font-weight:700;line-height:1.3;
-    color:var(--heading);margin-bottom:24px}
-
-  .opts{display:flex;flex-direction:column;gap:12px}
-  .opt{display:flex;align-items:center;gap:14px;text-align:left;
-    background:var(--panel2);border:1px solid var(--border);border-radius:12px;
-    padding:16px 18px;color:var(--text);font-size:16px;font-family:inherit;
-    cursor:pointer;transition:.15s;width:100%}
-  .opt:hover{border-color:var(--accent-strong);
-    box-shadow:0 0 0 3px rgba(49,130,246,.12);transform:translateY(-1px)}
-  .opt .k{display:inline-flex;align-items:center;justify-content:center;
-    width:28px;height:28px;border-radius:8px;background:var(--brand-50);
-    color:var(--accent);font-family:var(--mono);font-weight:700;font-size:14px;flex-shrink:0}
-  @media (prefers-color-scheme: dark){.opt .k{background:rgba(49,130,246,.15)}}
-
-  .nav{display:flex;justify-content:space-between;margin-top:22px}
-  .back{background:none;border:none;color:var(--mute);font-family:var(--mono);
-    font-size:14px;cursor:pointer;padding:8px 4px;transition:.15s}
-  .back:hover{color:var(--accent)}
-  .back[disabled]{opacity:0;pointer-events:none}
-
-  /* result */
-  .rlabel{font-family:var(--sans);color:var(--accent);font-size:13px;font-weight:600;
-    letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
-  .result h2{font-size:clamp(30px,7vw,48px);font-weight:800;letter-spacing:-.02em;
-    margin-bottom:6px;color:var(--accent)}
-  .result .role{color:var(--mute);font-size:16px;line-height:1.55;margin-bottom:22px}
-  .runner-up{font-size:14px;color:var(--mute);margin:-14px 0 22px}
-  .runner-up b{color:var(--heading);font-weight:600}
-
-  .stat{display:flex;justify-content:space-between;align-items:center;
-    background:var(--brand-50);border:1px solid var(--border);border-radius:12px;
-    padding:16px 18px;margin-bottom:12px}
-  @media (prefers-color-scheme: dark){.stat{background:rgba(49,130,246,.08)}}
-  .stat .lbl{font-size:15px;color:var(--heading);font-weight:600}
-  .stat .val{font-family:var(--mono);color:var(--accent);font-weight:800;font-size:20px}
-
-  .block{background:var(--panel);border:1px solid var(--border);border-radius:12px;
-    padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow)}
-  .block h3{font-family:var(--sans);font-size:12px;color:var(--mute);font-weight:700;
-    letter-spacing:.06em;margin-bottom:10px;text-transform:uppercase}
-  .block p{font-size:15px;line-height:1.6;color:var(--text)}
-
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{font-size:13px;font-weight:500;background:var(--slate-100);border-radius:99px;
-    padding:6px 12px;color:var(--slate-700)}
-  @media (prefers-color-scheme: dark){
-    .chip{background:var(--slate-800);color:var(--slate-300)}
-  }
-
-  .disclaimer{font-size:13.5px;color:var(--mute);margin:18px 0 22px;line-height:1.6}
-  .disclaimer b{color:var(--warn);font-weight:600}
-
-  .cta{display:flex;flex-direction:column;gap:12px}
-  .btn{display:block;text-align:center;text-decoration:none;padding:14px 18px;
-    border-radius:12px;font-weight:600;font-size:16px;font-family:inherit;
-    cursor:pointer;border:1px solid transparent;transition:.15s}
-  .btn.primary{background:var(--accent-strong);color:var(--on-accent);
-    border-color:var(--accent-strong)}
-  .btn.primary:hover{background:var(--accent);transform:translateY(-1px);
-    box-shadow:var(--shadow-hover)}
-  .btn.ghost{background:transparent;color:var(--text);border-color:var(--border)}
-  .btn.ghost:hover{border-color:var(--accent-strong);color:var(--accent)}
-
-  .footer{text-align:center;color:var(--mute);font-size:12.5px;margin-top:28px}
-  .footer a{color:var(--accent);text-decoration:none}
-  .footer a:hover{text-decoration:underline}
-
-  .hidden{display:none}
-
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto}
-    *{transition:none!important}
-  }
-</style>
+<title>Anong IT Path ang Bagay Sa'yo? | Sir Vantes</title>
+<meta name="description" content="6 na tanong, instant result. Support, Networking, Security, Data, o Web/Dev, kasama ang totoong sahod sa Pilipinas. English, Tagalog, o Taglish.">
+<meta property="og:title" content="Anong IT Path ang Bagay Sa'yo? | Sir Vantes">
+<meta property="og:description" content="6 na tanong, instant result. Support, Networking, Security, Data, o Web/Dev, kasama ang totoong sahod sa Pilipinas. English, Tagalog, o Taglish.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/quiz-common.css">
 </head>
 <body>
-<div class="wrap">
-  <div class="term-line">sirvantes@studio ~ % <span class="g">./anong-it-path-mo.sh</span></div>
+<main class="wrap" id="app">
+  <h1>Anong IT path ang bagay sa'yo?</h1>
+  <p class="sub">6 na tanong. Walang tama o mali.</p>
+</main>
 
-  <!-- INTRO / QUIZ -->
-  <div id="quiz">
-    <p class="kicker">Career quiz</p>
-    <h1>Anong IT path ang <span class="g">bagay sa'yo?</span></h1>
-    <p class="sub">6 na tanong. Walang tama o mali. Sa dulo, makikita mo kung aling sangay ng IT ang pinaka-bagay sa'yo — kasama ang totoong sahod sa Pilipinas.</p>
-    <div class="card">
-      <div class="progress">
-        <span id="pcount">01 / 06</span>
-        <span class="bar"><i id="pbar"></i></span>
-      </div>
-      <div class="qlabel" id="qlabel">&gt; TANONG 1</div>
-      <div class="qtext" id="qtext"></div>
-      <div class="opts" id="opts"></div>
-      <div class="nav">
-        <button class="back" id="backBtn" disabled>&larr; balik</button>
-        <span></span>
-      </div>
-    </div>
-    <div class="footer">Sir Vantes · Tagalog IT Real Talk</div>
-  </div>
-
-  <!-- RESULT -->
-  <div id="result" class="result hidden">
-    <p class="rlabel">Ang bagay sa'yo</p>
-    <h2 id="rName"></h2>
-    <p class="role" id="rRole"></p>
-    <p class="runner-up" id="rRunner"></p>
-
-    <div class="stat" style="margin-top:18px">
-      <span class="lbl">Totoong sahod (PH 2026)</span>
-      <span class="val" id="rSalary"></span>
-    </div>
-
-    <div class="block">
-      <h3>Bakit ka bagay dito</h3>
-      <p id="rWhy"></p>
-    </div>
-
-    <div class="block">
-      <h3>Ano ang aaralin / kukunin</h3>
-      <div class="chips" id="rCerts"></div>
-    </div>
-
-    <p class="disclaimer"><b>Tandaan:</b> hindi ito final na sagot — starting direction lang 'to base sa sagot mo. Pwede kang magbago habang natututo. Ang mahalaga: may malinaw ka nang unang hakbang.</p>
-
-    <div class="cta">
-      <a class="btn primary" id="ytBtn" href="https://www.youtube.com/@ytsirvantes?sub_confirmation=1" target="_blank" rel="noopener">▶ Mag-subscribe sa YouTube</a>
-      <a class="btn ghost" id="ttBtn" href="https://www.tiktok.com/@sirvantes.tt" target="_blank" rel="noopener">♪ Mag-follow sa TikTok</a>
-      <button class="btn ghost" id="restart">↻ Ulitin ang quiz</button>
-    </div>
-    <div class="footer">Sir Vantes · <a href="https://joshuacervantes.online" target="_blank" rel="noopener">joshuacervantes.online</a></div>
-  </div>
-</div>
-
+<script src="/quiz-common.js"></script>
 <script>
-const BRANCHES = {
-  support: {
-    name: "SUPPORT",
-    role: "Ang una mong tinatawagan pag may sira. Dito nagsimula si Sir Vantes.",
-    salary: "₱18K–35K",
-    why: "Mahilig kang mag-ayos, hands-on ka, at kaya mong harapin ang iba't ibang problema araw-araw. Ito ang pinakamadaling pasukan sa IT — at ang training ground papunta sa mas mataas na sangay.",
-    certs: ["CompTIA A+", "CompTIA Network+", "Google IT Support", "Hands-on troubleshooting"]
+// Every text is [English, Tagalog, Taglish]. See quiz-common.js.
+startQuiz({
+  command: "anong-it-path-mo.sh",
+  closeGap: 1,
+  pageTitle: ["Which IT Path Fits You?", "Anong Sangay ng IT ang Bagay Sa'yo?", "Anong IT Path ang Bagay Sa'yo?"],
+  kicker: ["Career quiz", "Pagsusulit sa trabaho", "Career quiz"],
+  title: [
+    `Which IT path <span class="g">fits you?</span>`,
+    `Anong sangay ng IT ang <span class="g">bagay sa'yo?</span>`,
+    `Anong IT path ang <span class="g">bagay sa'yo?</span>`],
+  intro: [
+    "6 questions, with no right or wrong answers. At the end you will see which branch of IT fits you best, with real salaries in the Philippines.",
+    "6 na tanong. Walang tama o mali. Sa dulo, makikita mo kung aling sangay ng IT ang pinakabagay sa'yo, kasama ang totoong sahod sa Pilipinas.",
+    "6 questions. Walang tama o mali. Sa dulo, makikita mo kung aling branch ng IT ang pinaka-bagay sa'yo, kasama ang totoong sahod sa Pilipinas."],
+  resultLabel: ["Your best fit", "Ang bagay sa'yo", "Ang bagay sa'yo"],
+  blocks: [
+    { key: "salary", style: "stat", label: ["Real salary (PH 2026)", "Totoong sahod (PH 2026)", "Totoong sahod (PH 2026)"] },
+    { key: "why", label: ["Why you fit here", "Bakit ka bagay dito", "Bakit ka bagay dito"] },
+    { key: "certs", style: "chips", label: ["What to study or take", "Ano ang aaralin o kukunin", "Ano ang aaralin o kukunin"] },
+    { key: "watch", links: "videos", label: ["Learn it with Sir Vantes (free)", "Pag-aralan kasama si Sir Vantes (libre)", "Aralin kasama si Sir Vantes (free)"] },
+    { key: "read", links: "pdfs", label: ["Free reviewers (PDF)", "Mga libreng reviewer (PDF)", "Free reviewers (PDF)"] },
+  ],
+  note: [
+    "this is not a final answer, only a starting direction based on what you picked. You can change your mind as you learn. What matters is that you now have a clear first step.",
+    "hindi ito pinal na sagot. Panimulang direksyon lang ito batay sa mga sagot mo. Puwede kang magbago habang natututo. Ang mahalaga, may malinaw ka nang unang hakbang.",
+    "hindi ito final na sagot. Starting direction lang ito base sa sagot mo. Pwede kang magbago habang natututo. Ang mahalaga, may malinaw ka nang first step."],
+  results: {
+    support: {
+      name: "SUPPORT",
+      role: [
+        "The first one people call when something breaks. This is where Sir Vantes started.",
+        "Ang unang tinatawagan kapag may sira. Dito nagsimula si Sir Vantes.",
+        "Ang unang tinatawagan pag may sira. Dito nagsimula si Sir Vantes."],
+      salary: ["₱18K to ₱35K / month", "₱18K hanggang ₱35K / buwan", "₱18K to ₱35K / month"],
+      why: [
+        "You like fixing things, you are hands-on, and you can face different problems every day. This is the easiest way into IT, and the training ground for the higher branches.",
+        "Mahilig kang mag-ayos, sanay kang gumamit ng kamay, at kaya mong harapin ang iba't ibang problema araw-araw. Ito ang pinakamadaling pasukan sa IT, at dito ka mahahasa para sa mas mataas na sangay.",
+        "Mahilig kang mag-ayos, hands-on ka, at kaya mong harapin ang iba't ibang problema araw-araw. Ito ang pinakamadaling pasukan sa IT, at training ground papunta sa mas mataas na branch."],
+      certs: ["CompTIA A+", "CompTIA Network+", "Google IT Support", ["Hands-on troubleshooting", "Aktuwal na pag-aayos ng sira", "Hands-on troubleshooting"]],
+      watch: ["Start with my free playlist:", "Magsimula sa libreng playlist ko:", "Magsimula sa free playlist ko:"],
+      videos: [
+        ["YouTube: IT Support Foundations for CompTIA A+", "https://www.youtube.com/playlist?list=PLIO8pT6YEz4k"],
+        ["Facebook: IT Support Foundations for CompTIA A+", "https://www.facebook.com/watch/1463710716822385/1038353895376508"]],
+    },
+    networking: {
+      name: "NETWORKING",
+      role: [
+        "The one who keeps the internet and connections of the whole office running.",
+        "Ang nagpapatakbo ng internet at koneksyon ng buong opisina.",
+        "Ang nagpapatakbo ng internet at connection ng buong office."],
+      salary: ["₱25K to ₱50K / month", "₱25K hanggang ₱50K / buwan", "₱25K to ₱50K / month"],
+      why: [
+        "You want to understand how large systems connect. Certs help you move up fast here, from a junior role to Network Administrator.",
+        "Gusto mong maintindihan kung paano nagkakakabit ang malalaking sistema. Malaking tulong dito ang mga sertipikasyon para mabilis kang umangat, mula baguhan hanggang Network Administrator.",
+        "Gusto mong maintindihan kung paano nagkakakabit ang malalaking systems. Dito malaking tulong ang certs para mabilis kang umakyat, mula junior role hanggang Network Administrator."],
+      certs: ["Cisco CCNA", "CompTIA Network+", "Packet Tracer labs", "Subnetting"],
+      watch: ["Start with my free playlist:", "Magsimula sa libreng playlist ko:", "Magsimula sa free playlist ko:"],
+      videos: [
+        ["YouTube: Networking Foundations for CompTIA Network+", "https://www.youtube.com/playlist?list=PLXO3yyIC79-E"],
+        ["Facebook: Networking Foundations for CompTIA Network+", "https://www.facebook.com/watch/1463710716822385/2394413974680867"]],
+      read: ["Download, print, and answer on paper. The files are in English. Not affiliated with or endorsed by CompTIA.", "I-download, i-print, at sagutan sa papel. Nasa Ingles ang mga file. Hindi kaugnay o ineendorso ng CompTIA.", "I-download, i-print, at sagutan sa papel. English ang mga file. Not affiliated with or endorsed by CompTIA."],
+      pdfs: [
+        [["Basics: for your networking subject (42 pages)", "Basics: para sa subject mo sa networking (42 pahina)", "Basics: para sa networking subject mo (42 pages)"], "/downloads/Office-Network-Reviewer-Basics.pdf"],
+        [["Full: for your CompTIA Network+ review (62 pages)", "Full: para sa review mo sa CompTIA Network+ (62 pahina)", "Full: para sa CompTIA Network+ review mo (62 pages)"], "/downloads/Office-Network-Reviewer-Full.pdf"]],
+    },
+    security: {
+      name: "SECURITY",
+      role: [
+        "The one who protects systems from hackers and threats. Highest pay, but NOT entry level.",
+        "Ang nagbabantay sa mga sistema laban sa mga hacker at banta. Pinakamataas ang sahod, pero HINDI ito para sa baguhan.",
+        "Ang nagpoprotekta sa systems laban sa hackers at threats. Pinakamataas ang sahod, pero HINDI ito entry level."],
+      salary: ["₱68K to ₱78K+ / month", "₱68K hanggang ₱78K+ / buwan", "₱68K to ₱78K+ / month"],
+      why: [
+        "You are careful, you often think \"what if...\", and you want to defend systems. Keep in mind: most people go through Support or Networking first (2 to 5 years plus certs) before getting here.",
+        "Maingat ka, mahilig kang mag-isip ng \"paano kung...\", at gusto mong ipagtanggol ang mga sistema. Tandaan: karaniwang dadaan ka muna sa Support o Networking (2 hanggang 5 taon at mga sertipikasyon) bago makarating dito.",
+        "Maingat ka, mahilig mag-isip ng \"paano kung...\", at gusto mong protektahan ang systems. Tandaan: usually dadaan ka muna sa Support o Networking (2 to 5 years plus certs) bago dito."],
+      certs: ["CompTIA Security+", "Google Cybersecurity", ["Support/Network first", "Support/Network muna", "Support/Network muna"], ["CEH (advanced)", "CEH (para sa may karanasan)", "CEH (advanced)"]],
+      watch: ["Start with my free playlist:", "Magsimula sa libreng playlist ko:", "Magsimula sa free playlist ko:"],
+      videos: [
+        ["YouTube: Security Foundations for CompTIA Security+", "https://www.youtube.com/playlist?list=PLa-ink8q_wpQ"],
+        ["Facebook: Security Foundations for CompTIA Security+", "https://www.facebook.com/watch/1463710716822385/2677441499345426"]],
+    },
+    data: {
+      name: "DATA",
+      role: [
+        "The one who analyzes numbers so business decisions have a basis.",
+        "Ang nagsusuri ng mga numero para may batayan ang mga desisyon ng negosyo.",
+        "Ang nag-a-analyze ng numbers para may basis ang decisions ng business."],
+      salary: ["₱20K to ₱43K / month", "₱20K hanggang ₱43K / buwan", "₱20K to ₱43K / month"],
+      why: [
+        "You like numbers, patterns, and asking \"why is the result like this?\" You can find the story behind the data, and that is what companies look for.",
+        "Mahilig ka sa mga numero, sa mga pattern, at sa tanong na \"bakit ganito ang resulta?\" Kaya mong hanapin ang kuwento sa likod ng datos, at iyan ang hinahanap ng mga kompanya.",
+        "Mahilig ka sa numbers, sa patterns, at sa \"bakit ganito ang result?\" Kaya mong hanapin ang kwento sa likod ng data, at 'yan ang hinahanap ng mga company."],
+      certs: ["Excel / SQL", "Google Data Analytics", "Power BI / Tableau", ["Python (basics)", "Python (panimula)", "Python (basics)"]],
+      // No playlist yet: add videos: [["YouTube: ...", "link"], ["Facebook: ...", "link"]] when there is one.
+      watch: ["No playlist for this branch yet. Check my social media below for new videos.", "Wala pang playlist para sa sangay na ito. Tingnan ang social media ko sa ibaba para sa mga bagong video.", "Wala pang playlist para dito. Check mo ang socmeds ko sa baba para sa mga bagong video."],
+    },
+    webdev: {
+      name: "WEB / DEV",
+      role: [
+        "The one who builds apps and websites. Coding is only one of the five branches.",
+        "Ang gumagawa ng mga app at website. Isa lang pala sa lima ang coding.",
+        "Ang gumagawa ng apps at websites. 'Yung coding, isa lang pala sa lima."],
+      salary: ["₱25K to ₱43K / month", "₱25K hanggang ₱43K / buwan", "₱25K to ₱43K / month"],
+      why: [
+        "You want to build something from nothing and see it work. The ceiling is high here, especially with remote work or foreign clients, but your portfolio matters more than your diploma.",
+        "Gusto mong gumawa ng bago mula sa wala at makita itong gumana. Malaki ang puwedeng kitain dito, lalo na kung remote o dayuhan ang kliyente, pero portfolio ang labanan, hindi diploma.",
+        "Gusto mong gumawa ng bago from scratch at makita itong gumana. Mataas ang ceiling dito, lalo na pag remote o foreign client, pero portfolio ang labanan, hindi diploma."],
+      certs: ["HTML / CSS / JavaScript", ["One framework (React)", "Isang framework (React)", "Isang framework (React)"], "Git / GitHub", ["Portfolio projects", "Mga proyekto para sa portfolio", "Portfolio projects"]],
+      // No playlist yet: add videos: [["YouTube: ...", "link"], ["Facebook: ...", "link"]] when there is one.
+      watch: ["No playlist for this branch yet. Check my social media below for new videos.", "Wala pang playlist para sa sangay na ito. Tingnan ang social media ko sa ibaba para sa mga bagong video.", "Wala pang playlist para dito. Check mo ang socmeds ko sa baba para sa mga bagong video."],
+    },
   },
-  networking: {
-    name: "NETWORKING",
-    role: "Ang nagpapatakbo ng internet at connection ng buong opisina.",
-    salary: "₱25K–50K",
-    why: "Gusto mong intindihin kung paano nagkakabit-kabit ang malalaking systems. Dito papasok ang certs para mabilis kang umakyat — mula junior role hanggang Network Administrator.",
-    certs: ["Cisco CCNA", "CompTIA Network+", "Packet Tracer labs", "Subnetting"]
-  },
-  security: {
-    name: "SECURITY",
-    role: "Ang nag-iingat sa systems laban sa hackers at threats. Pinakamataas ang sahod — pero HINDI entry level.",
-    salary: "₱68K–78K+",
-    why: "Maingat ka, mahilig mag-isip ng 'paano kung...', at gusto mong ipagtanggol ang systems. Tandaan: karaniwang dadaan ka muna sa Support o Networking (2–5 taon + certs) bago dito.",
-    certs: ["CompTIA Security+", "Google Cybersecurity", "Support/Network muna", "CEH (advanced)"]
-  },
-  data: {
-    name: "DATA",
-    role: "Ang nag-aanalyze ng numero para may basehan ang desisyon ng negosyo.",
-    salary: "₱20K–43K",
-    why: "Mahilig ka sa numbers, sa patterns, at sa 'bakit ganito ang resulta.' Kaya mong hanapin ang kwento sa likod ng datos — 'yan ang hinahanap ng mga kompanya.",
-    certs: ["Excel / SQL", "Google Data Analytics", "Power BI / Tableau", "Python (basics)"]
-  },
-  webdev: {
-    name: "WEB / DEV",
-    role: "Ang gumagawa ng apps at websites. 'Yung coding — isa lang pala sa lima.",
-    salary: "₱25K–43K",
-    why: "Gusto mong gumawa ng bago mula sa wala at makita itong gumana. Mataas ang ceiling dito lalo pag remote o foreign client — pero portfolio ang labanan, hindi diploma.",
-    certs: ["HTML / CSS / JavaScript", "Isang framework (React)", "Git / GitHub", "Portfolio projects"]
-  }
-};
-
-const QUESTIONS = [
-  { q: "Anong mas gusto mong gawin?",
-    a: [
-      ["Ayusin ang sirang gamit o system", "support"],
-      ["I-connect at patakbuhin ang networks", "networking"],
-      ["Protektahan laban sa hackers", "security"],
-      ["Humanap ng pattern sa mga numero", "data"],
-      ["Gumawa ng bagong app o website", "webdev"]
-    ]},
-  { q: "Sa grupo, ikaw yung...",
-    a: [
-      ["Tinatawagan pag may aayusin", "support"],
-      ["Nag-o-organize ng systems at flow", "networking"],
-      ["Maingat, laging may 'paano kung...'", "security"],
-      ["Mahilig sa spreadsheets at numbers", "data"],
-      ["Puno ng ideya, gustong gumawa", "webdev"]
-    ]},
-  { q: "Alin ang pinaka-exciting para sa'yo?",
-    a: [
-      ["Iba't ibang problema kada araw", "support"],
-      ["Malalaking systems na magkakaugnay", "networking"],
-      ["Digital 'cat and mouse' vs threats", "security"],
-      ["Ang kwento sa likod ng datos", "data"],
-      ["Makita ang ginawa mong gumana", "webdev"]
-    ]},
-  { q: "Anong subject mas kinaya mo noon?",
-    a: [
-      ["Hands-on / tech at gadgets", "support"],
-      ["Logic at kung paano gumagana ang bagay", "networking"],
-      ["Rules, analysis, 'what could go wrong'", "security"],
-      ["Math at statistics", "data"],
-      ["Creative at pag-gawa ng projects", "webdev"]
-    ]},
-  { q: "Paano ka pinaka-natututo?",
-    a: [
-      ["Sa paghawak at pag-troubleshoot", "support"],
-      ["Sa pag-intindi kung paano magkakabit", "networking"],
-      ["Sa pag-alam ng weaknesses ng system", "security"],
-      ["Sa pagbabasa at pag-interpret ng numero", "data"],
-      ["Sa aktwal na paggawa ng project", "webdev"]
-    ]},
-  { q: "Long-term, gusto mong maging...",
-    a: [
-      ["Reliable go-to tech ng team", "support"],
-      ["Network / infrastructure specialist", "networking"],
-      ["Cybersecurity professional", "security"],
-      ["Data analyst o data scientist", "data"],
-      ["Developer o software engineer", "webdev"]
-    ]}
-];
-
-const KEYS = ["A","B","C","D","E"];
-let current = 0;
-const answers = [];
-
-const el = id => document.getElementById(id);
-
-function renderQuestion(){
-  const item = QUESTIONS[current];
-  el("qlabel").textContent = "> TANONG " + (current+1);
-  el("qtext").textContent = item.q;
-  el("pcount").textContent = String(current+1).padStart(2,"0") + " / 0" + QUESTIONS.length;
-  el("pbar").style.width = ((current) / QUESTIONS.length * 100) + "%";
-  const opts = el("opts");
-  opts.innerHTML = "";
-  item.a.forEach((opt, i) => {
-    const b = document.createElement("button");
-    b.className = "opt";
-    b.innerHTML = '<span class="k">'+KEYS[i]+'</span><span>'+opt[0]+'</span>';
-    b.onclick = () => choose(opt[1]);
-    opts.appendChild(b);
-  });
-  el("backBtn").disabled = current === 0;
-}
-
-function choose(branch){
-  answers[current] = branch;
-  if(current < QUESTIONS.length - 1){
-    current++;
-    renderQuestion();
-  } else {
-    showResult();
-  }
-}
-
-el("backBtn").onclick = () => { if(current>0){ current--; renderQuestion(); } };
-
-function showResult(){
-  const tally = {support:0,networking:0,security:0,data:0,webdev:0};
-  answers.forEach(b => tally[b]++);
-  // rank by score, ties broken by question order (first appearance)
-  const order = ["support","networking","security","data","webdev"];
-  let ranked = order.slice().sort((a,b)=> tally[b]-tally[a]);
-  const win = ranked[0], second = ranked[1];
-  const B = BRANCHES[win];
-
-  el("pbar").style.width = "100%";
-  el("rName").textContent = B.name;
-  el("rRole").textContent = B.role;
-  el("rSalary").textContent = B.salary + " / buwan";
-  el("rWhy").textContent = B.why;
-  const certs = el("rCerts"); certs.innerHTML = "";
-  B.certs.forEach(c => { const s=document.createElement("span"); s.className="chip"; s.textContent=c; certs.appendChild(s); });
-
-  // runner-up line only if it's close (within 1 point and non-zero)
-  if(tally[second] > 0 && (tally[win]-tally[second]) <= 1){
-    el("rRunner").innerHTML = "Malapit-lapit din sa'yo: <b>"+BRANCHES[second].name+"</b>. Pwede mong i-explore pareho.";
-  } else {
-    el("rRunner").textContent = "";
-  }
-
-  el("quiz").classList.add("hidden");
-  el("result").classList.remove("hidden");
-  window.scrollTo({top:0, behavior:"smooth"});
-}
-
-el("restart").onclick = () => {
-  current = 0; answers.length = 0;
-  el("result").classList.add("hidden");
-  el("quiz").classList.remove("hidden");
-  renderQuestion();
-  window.scrollTo({top:0, behavior:"smooth"});
-};
-
-renderQuestion();
+  questions: [
+    { q: ["What would you rather do?", "Ano ang mas gusto mong gawin?", "Ano ang mas gusto mong gawin?"], a: [
+      [["Fix a broken device or system", "Ayusin ang sirang gamit o sistema", "Ayusin ang sirang gamit o system"], {support:1}],
+      [["Connect and run networks", "Ikabit at patakbuhin ang mga network", "I-connect at patakbuhin ang networks"], {networking:1}],
+      [["Protect against hackers", "Magprotekta laban sa mga hacker", "Mag-protect laban sa hackers"], {security:1}],
+      [["Find patterns in numbers", "Humanap ng pattern sa mga numero", "Humanap ng pattern sa numbers"], {data:1}],
+      [["Build a new app or website", "Gumawa ng bagong app o website", "Gumawa ng bagong app o website"], {webdev:1}]]},
+    { q: ["In a group, you are the one who...", "Sa grupo, ikaw ang...", "Sa group, ikaw yung..."], a: [
+      [["Gets called when something needs fixing", "Tinatawagan kapag may aayusin", "Tinatawagan pag may aayusin"], {support:1}],
+      [["Organizes the systems and flow", "Nag-aayos ng sistema at daloy ng gawain", "Nag-o-organize ng systems at flow"], {networking:1}],
+      [["Is careful and always asks \"what if...\"", "Maingat at laging may \"paano kung...\"", "Maingat, laging may \"paano kung...\""], {security:1}],
+      [["Loves spreadsheets and numbers", "Mahilig sa spreadsheet at mga numero", "Mahilig sa spreadsheets at numbers"], {data:1}],
+      [["Is full of ideas and wants to build", "Maraming ideya at gustong gumawa", "Puno ng ideas, gustong gumawa"], {webdev:1}]]},
+    { q: ["Which is the most exciting for you?", "Alin ang pinakanakakasabik para sa'yo?", "Alin ang pinaka-exciting para sa'yo?"], a: [
+      [["Different problems every day", "Iba't ibang problema araw-araw", "Iba't ibang problema araw-araw"], {support:1}],
+      [["Large systems that connect to each other", "Malalaking sistemang magkakaugnay", "Malalaking systems na magkaka-connect"], {networking:1}],
+      [["Digital \"cat and mouse\" against threats", "Habulang \"pusa at daga\" laban sa mga banta", "Digital \"cat and mouse\" laban sa threats"], {security:1}],
+      [["The story behind the data", "Ang kuwento sa likod ng datos", "Ang kwento sa likod ng data"], {data:1}],
+      [["Seeing what I built work", "Makitang gumagana ang ginawa ko", "Makitang gumagana ang ginawa ko"], {webdev:1}]]},
+    { q: ["Which subject did you handle best?", "Anong asignatura ang mas kinaya mo noon?", "Anong subject ang mas kinaya mo noon?"], a: [
+      [["Hands-on / tech and gadgets", "Aktuwal na gawain / teknolohiya at gadget", "Hands-on / tech at gadgets"], {support:1}],
+      [["Logic and how things work", "Lohika at kung paano gumagana ang mga bagay", "Logic at kung paano gumagana ang mga bagay"], {networking:1}],
+      [["Rules, analysis, \"what could go wrong\"", "Mga tuntunin, pagsusuri, \"ano ang puwedeng pumalya\"", "Rules, analysis, \"what could go wrong\""], {security:1}],
+      [["Math and statistics", "Matematika at estadistika", "Math at statistics"], {data:1}],
+      [["Creative work and making projects", "Malikhaing gawain at paggawa ng proyekto", "Creative at paggawa ng projects"], {webdev:1}]]},
+    { q: ["How do you learn best?", "Paano ka pinakamabilis matuto?", "Paano ka pinakamabilis matuto?"], a: [
+      [["By touching it and troubleshooting", "Sa paghawak at pag-aayos ng sira", "Sa paghawak at pag-troubleshoot"], {support:1}],
+      [["By understanding how things connect", "Sa pag-intindi kung paano nagkakakabit ang mga bagay", "Sa pag-intindi kung paano nagko-connect ang mga bagay"], {networking:1}],
+      [["By finding the weaknesses of a system", "Sa pag-alam ng mga kahinaan ng isang sistema", "Sa pag-alam ng weaknesses ng system"], {security:1}],
+      [["By reading and interpreting numbers", "Sa pagbabasa at pag-unawa ng mga numero", "Sa pagbabasa at pag-interpret ng numbers"], {data:1}],
+      [["By actually building a project", "Sa aktuwal na paggawa ng proyekto", "Sa actual na paggawa ng project"], {webdev:1}]]},
+    { q: ["Long term, you want to be...", "Sa hinaharap, gusto mong maging...", "Long-term, gusto mong maging..."], a: [
+      [["The team's reliable go-to tech person", "Maaasahang technician ng grupo", "Reliable na go-to tech ng team"], {support:1}],
+      [["A network / infrastructure specialist", "Espesyalista sa network / infrastructure", "Network / infrastructure specialist"], {networking:1}],
+      [["A cybersecurity professional", "Propesyonal sa cybersecurity", "Cybersecurity professional"], {security:1}],
+      [["A data analyst or data scientist", "Data analyst o data scientist", "Data analyst o data scientist"], {data:1}],
+      [["A developer or software engineer", "Developer o software engineer", "Developer o software engineer"], {webdev:1}]]},
+  ],
+});
 </script>
 </body>
 </html>

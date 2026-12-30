@@ -38,8 +38,8 @@ export default function Contact() {
             {contact.intro}
           </p>
 
-          {/* Both emails, each with its label */}
-          <dl className="mx-auto mt-8 grid max-w-3xl gap-4 sm:grid-cols-2">
+          {/* Email, with its label */}
+          <dl className="mx-auto mt-8 grid max-w-md gap-4">
             {contact.emails.map((e) => (
               <div
                 key={e.address}
