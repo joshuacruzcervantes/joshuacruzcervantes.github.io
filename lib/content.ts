@@ -451,12 +451,12 @@ export const content = {
         name: "skills.json",
         // Printed as-is, so it's formatted to look like JSON.
         body:
-          '{\n  "networking": ["TCP/IP", "OSI", "VLANs", "Routing", "Cisco Packet Tracer"],\n  "systems":    ["Active Directory", "Windows Server", "Group Policy"],\n  "security":   ["Hardening", "Endpoint", "Security Fundamentals"],\n  "cloud":      ["Azure (AZ-900)", "Oracle Cloud (OCI)"],\n  "scripting":  ["PowerShell", "Bash"]\n}',
+          '{\n  "networking": ["TCP/IP", "OSI", "VLANs", "Routing", "Cisco Packet Tracer"],\n  "systems":    ["Active Directory", "Windows Server", "Group Policy"],\n  "security":   ["Hardening", "Endpoint", "Security Fundamentals"],\n  "cloud":      ["Azure fundamentals", "Oracle Cloud fundamentals"],\n  "scripting":  ["PowerShell", "Bash"]\n}',
       },
       {
         name: "certs.md",
         body:
-          "# Certifications\n- CompTIA A+ (2025)\n- CompTIA Network+ (2026)\n- Google Cybersecurity Professional\n- Microsoft Azure Fundamentals (AZ-900)\n- Oracle Cloud Infrastructure Foundations\n- Master in Information Technology, PUP Open University (in progress)\n- BS Information Technology, Bulacan State University, Bustos (2019)",
+          "# Certifications\n- CompTIA A+ (2025)\n- CompTIA Network+ (2026)\n- CompTIA IT Operations Specialist, CIOS (2026)\n- Google IT Support Professional (2023)\n- Google Data Analytics Professional (2022)\n- Master in Information Technology, PUP Open University (in progress)\n- BS Information Technology, Bulacan State University, Bustos (2019)",
       },
       {
         name: "contact.txt",
@@ -650,7 +650,7 @@ export const content = {
       },
       {
         category: "Cloud",
-        items: ["Microsoft Azure (AZ-900)", "Oracle Cloud Infrastructure", "Cloud Fundamentals"],
+        items: ["Microsoft Azure fundamentals", "Oracle Cloud Infrastructure", "Cloud Fundamentals"],
       },
     ],
   },
@@ -778,9 +778,9 @@ export const content = {
     items: [
       { name: "CompTIA A+", issuer: "CompTIA", year: "2025", status: "done" },
       { name: "CompTIA Network+", issuer: "CompTIA", year: "2026", status: "done" },
-      { name: "Google Cybersecurity Professional", issuer: "Google", year: "", status: "done" },
-      { name: "Microsoft Azure Fundamentals (AZ-900)", issuer: "Microsoft", year: "", status: "done" },
-      { name: "Oracle Cloud Infrastructure Foundations", issuer: "Oracle", year: "", status: "done" },
+      { name: "CompTIA IT Operations Specialist (CIOS)", issuer: "CompTIA", year: "2026", status: "done" },
+      { name: "Google IT Support Professional", issuer: "Google", year: "2023", status: "done" },
+      { name: "Google Data Analytics Professional", issuer: "Google", year: "2022", status: "done" },
       { name: "BS Information Technology", issuer: "Bulacan State University, Bustos", year: "2019", status: "done" },
       { name: "Master in Information Technology", issuer: "PUP Open University", year: "", status: "progress" },
     ],
@@ -798,8 +798,8 @@ export const content = {
     // While it is empty, badgeNote shows instead (leave both empty for nothing).
     badgeLabel: "View badge on Credly",
     items: [
-      { model: "aplus", short: "A+", name: "CompTIA A+", status: "earned", badge: "Earned 2025", detail: "Hardware, operating systems, and support", badgeUrl: "https://www.credly.com/badges/6bbf53be-2e06-40a8-95d0-646c587ad7f8", badgeNote: "", alt: "3D clear glass hexagon award with A+ in red letters, beside a small PC cabled to a printer" },
-      { model: "netplus", short: "Net+", name: "CompTIA Network+", status: "earned", badge: "Earned 2026", detail: "Networking, N10-009", badgeUrl: "", badgeNote: "Credly badge on the way", alt: "3D clear glass round award with Net+ in red letters, behind a patch panel and network switch joined by patch cords" },
+      { model: "aplus", short: "A+", name: "CompTIA A+", status: "earned", badge: "Earned 2025", detail: "Hardware, operating systems, and support", badgeUrl: "https://www.credly.com/badges/4bfe62f6-b916-4601-a2d3-6d767c6e2743", badgeNote: "", alt: "3D clear glass hexagon award with A+ in red letters, beside a small PC cabled to a printer" },
+      { model: "netplus", short: "Net+", name: "CompTIA Network+", status: "earned", badge: "Earned 2026", detail: "Networking, N10-009", badgeUrl: "https://www.credly.com/badges/00e353e7-ab61-4754-8a94-3c03204b4ece", badgeNote: "", alt: "3D clear glass round award with Net+ in red letters, behind a patch panel and network switch joined by patch cords" },
       { model: "secplus", short: "Sec+", name: "CompTIA Security+", status: "studying", badge: "Studying now", detail: "In progress, preparing for the exam", badgeUrl: "", badgeNote: "", alt: "Grey 3D shield award labeled Sec+, chained and padlocked, with a key and a small firewall" },
     ],
   },
@@ -894,9 +894,9 @@ export const content = {
     certifications: [
       "CompTIA Network+ (N10-009) (2026)",
       "CompTIA A+ (2025)",
-      "Microsoft Certified: Azure Fundamentals (AZ-900) (2024)",
-      "Google Cybersecurity Professional Certificate (2023)",
-      "Oracle Cloud Infrastructure Foundations (2023)",
+      "CompTIA IT Operations Specialist, CIOS stackable certification (2026)",
+      "Google IT Support Professional Certificate (2023)",
+      "Google Data Analytics Professional Certificate (2022)",
     ],
 
     appointments: [
